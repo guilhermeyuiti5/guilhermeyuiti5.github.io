@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guilherme Yuiti de Queiroz Barbosa | Engineering portfolio</title>
+<meta name="author" content="Guilherme Yuiti de Queiroz Barbosa">
+<meta name="description" content="Portfolio of Guilherme Yuiti de Queiroz Barbosa, Control and Automation Engineering student at UNESP (Brazil), currently studying at ENSEEIHT, Toulouse INP (France).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guilherme Yuiti de Queiroz Barbosa | Engineering portfolio">
+<meta property="og:description" content="Control and Automation Engineering student at UNESP (Brazil), currently studying at ENSEEIHT, Toulouse INP (France).">
+<meta property="og:url" content="https://guilhermeyuiti5.github.io/">
+<link rel="canonical" href="https://guilhermeyuiti5.github.io/">
+<meta name="theme-color" content="#F2F4F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D4ED8'/%3E%3Cpath d='M5 25 C9 25 10 6 15 7 C19 8 19 14 23 13 C25 12.6 26 12 28 12' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!--
+  Two languages live side by side in this file:
+  every text exists twice, once inside class="l-en" and once inside class="l-fr".
+  To edit a sentence, change BOTH versions.
+  Lines marked TODO are things to complete later.
+-->
+
+<style>
+:root {
+  --paper: #F2F4F3;
+  --surface: #FFFFFF;
+  --ink: #18212B;
+  --muted: #56616D;
+  --rule: #D3D9DD;
+  --accent: #1D4ED8;
+  --accent-soft: rgba(29, 78, 216, 0.09);
+  --band: rgba(29, 78, 216, 0.10);
+  --max: 1080px;
+  --gutter: 24px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12171D;
+    --surface: #1A2129;
+    --ink: #E6EAEE;
+    --muted: #9AA5B1;
+    --rule: #2C3640;
+    --accent: #7FA6F5;
+    --accent-soft: rgba(127, 166, 245, 0.12);
+    --band: rgba(127, 166, 245, 0.14);
+    color-scheme: dark;
+  }
+}
+
+/* Language switch: English by default, French when <html> has class "fr" */
+html:not(.fr) .l-fr,
+html.fr .l-en { display: none !important; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; max-width: 66ch; }
+p:last-child { margin-bottom: 0; }
+
+.skip {
+  position: absolute; left: 12px; top: -48px;
+  background: var(--ink); color: var(--paper);
+  padding: 8px 14px; border-radius: 6px; z-index: 50; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ---------- Top bar ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+.bar .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+.brand { font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.nav { display: flex; gap: 18px; margin-left: auto; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 0.9375rem; white-space: nowrap; }
+.nav a:hover { color: var(--ink); }
+.lang {
+  display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 2px;
+  flex-shrink: 0;
+}
+.lang button {
+  font: inherit; font-size: 0.8125rem; font-weight: 600;
+  border: 0; background: transparent; color: var(--muted);
+  padding: 3px 10px; border-radius: 999px; cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.menu-btn {
+  display: none; font: inherit; font-size: 0.9375rem;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 6px; padding: 4px 12px; cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .menu-btn { display: inline-block; margin-left: auto; }
+  .nav {
+    display: none; position: absolute; top: 60px; left: 0; right: 0;
+    flex-direction: column; gap: 0;
+    background: var(--paper); border-bottom: 1px solid var(--rule);
+    padding: 8px var(--gutter) 16px;
+  }
+  .nav.open { display: flex; }
+  .nav a { padding: 10px 0; font-size: 1rem; border-bottom: 1px solid var(--rule); }
+  .nav a:last-child { border-bottom: 0; }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: 72px 0 64px; }
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px; align-items: center;
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 5.2vw, 3.9rem);
+  font-weight: 600; letter-spacing: -0.025em; line-height: 1.02;
+}
+.hero h1 .rest { display: block; color: var(--muted); font-weight: 500; }
+.lede { font-size: 1.1875rem; margin-top: 24px; max-width: 34ch; }
+.where { margin-top: 14px; color: var(--muted); font-size: 0.9375rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.9375rem;
+  padding: 11px 20px; border-radius: 8px; border: 1px solid var(--ink);
+}
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.ghost { color: var(--ink); }
+.btn:hover { text-decoration: none; }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.plot {
+  margin: 0; background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 14px; padding: 18px 18px 14px;
+}
+.plot svg { display: block; width: 100%; height: auto; }
+.plot figcaption { color: var(--muted); font-size: 0.875rem; margin-top: 8px; line-height: 1.5; }
+.ax { stroke: var(--muted); stroke-width: 1; fill: none; }
+.sp { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+.lbl { fill: var(--muted); font-size: 12px; font-family: inherit; }
+.lbl.strong { fill: var(--ink); font-weight: 600; }
+.band { fill: var(--band); }
+.curve {
+  fill: none; stroke: var(--accent); stroke-width: 2.6;
+  stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+}
+.peak { fill: var(--accent); }
+.late { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .curve { animation: draw 1.8s cubic-bezier(.45,.05,.25,1) .25s both; }
+  .js .late { animation: appear .5s ease 1.6s both; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Sections ---------- */
+.sec { border-top: 1px solid var(--rule); padding: 64px 0; }
+.sec .wrap { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 40px; }
+.sec h2 { font-size: 1.375rem; position: sticky; top: 88px; align-self: start; }
+.body > * + * { margin-top: 28px; }
+
+.facts {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px 28px; margin: 0;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 24px;
+}
+.facts dt { color: var(--muted); font-size: 0.875rem; }
+.facts dd { margin: 2px 0 0; font-weight: 500; }
+
+.entry { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 20px; }
+.entry + .entry { margin-top: 36px; }
+.when { color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.entry h3 { font-size: 1.1875rem; }
+.org { color: var(--muted); margin: 4px 0 12px; }
+
+.projects { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.project { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+.project h3 { font-size: 1.1875rem; }
+.project .org { margin-bottom: 10px; }
+.tools { margin-top: 12px; font-size: 0.9375rem; color: var(--muted); }
+.tools b { color: var(--ink); font-weight: 600; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px; }
+.skills h3 { font-size: 1rem; margin-bottom: 6px; }
+.skills p { color: var(--muted); }
+
+.route {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 24px;
+}
+.route .city { font-weight: 600; font-size: 1.125rem; }
+.route .city small { display: block; font-weight: 400; color: var(--muted); font-size: 0.875rem; }
+.route .city.to { text-align: right; }
+.route .line { position: relative; height: 22px; }
+.route .line::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  border-top: 2px dashed var(--accent); opacity: .6;
+}
+.route .line span {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: var(--surface); padding: 0 10px; color: var(--muted); font-size: 0.875rem; white-space: nowrap;
+}
+
+.video {
+  aspect-ratio: 16 / 9; max-width: 640px;
+  border: 1px dashed var(--rule); border-radius: 12px; background: var(--surface);
+  display: grid; place-items: center; text-align: center; color: var(--muted); padding: 24px;
+}
+
+.contact-list { list-style: none; padding: 0; margin: 0; }
+.contact-list li { font-size: 1.125rem; font-weight: 500; }
+
+footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; color: var(--muted); font-size: 0.875rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer a { color: var(--muted); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 860px) {
+  .hero { padding: 44px 0 48px; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .sec { padding: 48px 0; }
+  .sec .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .sec h2 { position: static; }
+}
+@media (max-width: 560px) {
+  :root { --gutter: 16px; }
+  .entry { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .route { grid-template-columns: minmax(0, 1fr); text-align: left; gap: 10px; }
+  .route .city.to { text-align: left; }
+  .route .line { height: 28px; }
+  .route .line span { left: 0; transform: translate(0, -50%); padding-left: 0; }
+  .brand .rest { display: none; }
+}
+</style>
+<script>
+  // Pick the language before the page paints: ?lang=fr, then a saved choice, then the browser language.
+  (function () {
+    var root = document.documentElement, lang = "en";
+    root.classList.add("js");
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      var saved = localStorage.getItem("lang");
+      if (q === "fr" || q === "en") lang = q;
+      else if (saved === "fr" || saved === "en") lang = saved;
+      else if ((navigator.language || "").toLowerCase().indexOf("fr") === 0) lang = "fr";
+    } catch (e) {}
+    if (lang === "fr") root.classList.add("fr");
+    root.lang = lang;
+  })();
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="l-en">Skip to content</span><span class="l-fr">Aller au contenu</span></a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Guilherme Yuiti<span class="rest"> Barbosa</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#about"><span class="l-en">About</span><span class="l-fr">À propos</span></a>
+      <a href="#education"><span class="l-en">Education</span><span class="l-fr">Formation</span></a>
+      <a href="#experience"><span class="l-en">Experience</span><span class="l-fr">Expérience</span></a>
+      <a href="#projects"><span class="l-en">Projects</span><span class="l-fr">Projets</span></a>
+      <a href="#skills"><span class="l-en">Skills</span><span class="l-fr">Compétences</span></a>
+      <a href="#mobility"><span class="l-en">Mobility</span><span class="l-fr">Mobilité</span></a>
+      <a href="#career"><span class="l-en">Career</span><span class="l-fr">Carrière</span></a>
+      <a href="#pitch">Pitch</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Guilherme Yuiti <span class="rest">de Queiroz Barbosa</span></h1>
+        <p class="lede">
+          <span class="l-en">Control and Automation Engineering student at UNESP, in Brazil, currently studying at ENSEEIHT, Toulouse INP. I work across embedded C, systems programming and electrical energy.</span>
+          <span class="l-fr">Étudiant en ingénierie du contrôle et de l'automatisation à l'UNESP, au Brésil, actuellement à l'ENSEEIHT, Toulouse INP. Je travaille entre le C embarqué, la programmation système et l'énergie électrique.</span>
+        </p>
+        <p class="where">
+          <span class="l-en">Based in Toulouse, France. From Sorocaba, Brazil.</span>
+          <span class="l-fr">Basé à Toulouse, en France. Originaire de Sorocaba, au Brésil.</span>
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://www.linkedin.com/in/guilherme-yuiti" target="_blank" rel="noopener">
+            <span class="l-en">See my LinkedIn</span><span class="l-fr">Voir mon LinkedIn</span>
+          </a>
+          <a class="btn ghost" href="#projects">
+            <span class="l-en">See my projects</span><span class="l-fr">Voir mes projets</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="plot">
+        <svg viewBox="0 0 480 290" role="img" aria-labelledby="plot-title">
+          <title id="plot-title">Step response of a second-order system / Réponse indicielle d'un système du second ordre</title>
+          <!-- ±5 % settling band -->
+          <rect class="band" x="48" y="113.5" width="408" height="13"/>
+          <!-- axes -->
+          <line class="ax" x1="48" y1="262" x2="48" y2="40"/>
+          <line class="ax" x1="40" y1="250" x2="462" y2="250"/>
+          <path class="ax" d="M458 246 L464 250 L458 254"/>
+          <path class="ax" d="M44 46 L48 40 L52 46"/>
+          <text class="lbl" x="466" y="268" text-anchor="end">t</text>
+          <text class="lbl" x="56" y="44">y(t)</text>
+          <!-- setpoint -->
+          <line class="sp" x1="48" y1="120" x2="456" y2="120"/>
+          <text class="lbl" x="452" y="108" text-anchor="end"><tspan class="l-en">setpoint</tspan><tspan class="l-fr">consigne</tspan></text>
+          <text class="lbl" x="452" y="144" text-anchor="end">±5 %</text>
+          <!-- settling time -->
+          <g class="late">
+            <line class="sp" x1="315.9" y1="126.5" x2="315.9" y2="250"/>
+            <text class="lbl" x="315.9" y="268" text-anchor="middle">t<tspan dy="3" font-size="9">s</tspan></text>
+          </g>
+          <!-- response -->
+          <path class="curve" pathLength="1" d="M48.0 250.0 L50.5 249.6 L53.1 248.6 L55.6 246.9 L58.2 244.6 L60.8 241.7 L63.3 238.3 L65.8 234.4 L68.4 230.1 L71.0 225.5 L73.5 220.4 L76.0 215.1 L78.6 209.6 L81.2 203.8 L83.7 197.9 L86.2 191.8 L88.8 185.7 L91.3 179.5 L93.9 173.3 L96.4 167.1 L99.0 161.0 L101.6 155.0 L104.1 149.1 L106.7 143.3 L109.2 137.7 L111.8 132.3 L114.3 127.1 L116.8 122.1 L119.4 117.4 L122.0 112.9 L124.5 108.7 L127.0 104.8 L129.6 101.2 L132.2 97.8 L134.7 94.7 L137.2 92.0 L139.8 89.5 L142.4 87.3 L144.9 85.4 L147.4 83.8 L150.0 82.5 L152.6 81.5 L155.1 80.7 L157.6 80.1 L160.2 79.9 L162.8 79.8 L165.3 80.0 L167.9 80.4 L170.4 81.0 L172.9 81.7 L175.5 82.7 L178.1 83.7 L180.6 85.0 L183.2 86.3 L185.7 87.8 L188.2 89.4 L190.8 91.1 L193.3 92.8 L195.9 94.6 L198.4 96.4 L201.0 98.3 L203.6 100.2 L206.1 102.1 L208.7 104.1 L211.2 106.0 L213.8 107.8 L216.3 109.7 L218.9 111.5 L221.4 113.3 L224.0 115.0 L226.5 116.7 L229.0 118.2 L231.6 119.8 L234.1 121.2 L236.7 122.6 L239.2 123.8 L241.8 125.0 L244.4 126.1 L246.9 127.1 L249.5 128.1 L252.0 128.9 L254.5 129.6 L257.1 130.3 L259.6 130.8 L262.2 131.3 L264.8 131.7 L267.3 132.0 L269.9 132.2 L272.4 132.4 L275.0 132.4 L277.5 132.4 L280.0 132.3 L282.6 132.2 L285.1 132.0 L287.7 131.8 L290.2 131.5 L292.8 131.1 L295.4 130.7 L297.9 130.3 L300.5 129.8 L303.0 129.3 L305.6 128.8 L308.1 128.3 L310.6 127.7 L313.2 127.1 L315.8 126.5 L318.3 125.9 L320.9 125.4 L323.4 124.8 L325.9 124.2 L328.5 123.6 L331.1 123.0 L333.6 122.5 L336.1 121.9 L338.7 121.4 L341.2 120.9 L343.8 120.4 L346.4 119.9 L348.9 119.5 L351.4 119.1 L354.0 118.7 L356.6 118.3 L359.1 118.0 L361.6 117.7 L364.2 117.4 L366.8 117.2 L369.3 117.0 L371.9 116.8 L374.4 116.6 L376.9 116.5 L379.5 116.4 L382.1 116.3 L384.6 116.2 L387.1 116.2 L389.7 116.2 L392.2 116.2 L394.8 116.2 L397.3 116.2 L399.9 116.3 L402.5 116.4 L405.0 116.5 L407.5 116.6 L410.1 116.7 L412.7 116.9 L415.2 117.0 L417.8 117.2 L420.3 117.3 L422.8 117.5 L425.4 117.7 L428.0 117.9 L430.5 118.0 L433.0 118.2 L435.6 118.4 L438.2 118.6 L440.7 118.8 L443.2 118.9 L445.8 119.1 L448.3 119.3 L450.9 119.5 L453.5 119.6 L456.0 119.8"/>
+          <!-- overshoot -->
+          <g class="late">
+            <circle class="peak" cx="162" cy="79.8" r="4"/>
+            <text class="lbl strong" x="172" y="66"><tspan class="l-en">31 % overshoot</tspan><tspan class="l-fr">dépassement de 31 %</tspan></text>
+          </g>
+        </svg>
+        <figcaption>
+          <span class="l-en">Step response of a second-order system with damping ratio ζ = 0.35: it overshoots by 31 %, then settles inside the ±5 % band around the setpoint.</span>
+          <span class="l-fr">Réponse indicielle d'un système du second ordre, de coefficient d'amortissement ζ = 0,35 : un dépassement de 31 %, puis la sortie se stabilise dans la bande de ±5 % autour de la consigne.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <h2><span class="l-en">About me</span><span class="l-fr">À propos</span></h2>
+      <div class="body">
+        <div>
+          <p class="l-en">I'm Guilherme, a Control and Automation Engineering student at São Paulo State University (UNESP), on the Sorocaba campus. Since 2026 I have been studying at ENSEEIHT, Toulouse INP, in the Electronics, Electrical Energy and Automatic Control department (3EA), where all my courses are taught in French.</p>
+          <p class="l-fr">Je m'appelle Guilherme. Je suis étudiant en ingénierie du contrôle et de l'automatisation à l'Université d'État de São Paulo (UNESP), sur le campus de Sorocaba. Depuis 2026, j'étudie à l'ENSEEIHT, Toulouse INP, dans le département Électronique, Énergie électrique et Automatique (3EA), où tous mes cours ont lieu en français.</p>
+          <p class="l-en">In Brazil, I have been a fellow of PET-ECA, the Tutorial Education Program of my engineering course, since May 2024.</p>
+          <p class="l-fr">Au Brésil, je suis boursier du PET-ECA, le Programme d'éducation tutorielle de ma formation, depuis mai 2024.</p>
+          <!-- TODO: one or two sentences about what you enjoy in engineering -->
+        </div>
+        <dl class="facts">
+          <div>
+            <dt><span class="l-en">Studying at</span><span class="l-fr">Formation actuelle</span></dt>
+            <dd>ENSEEIHT, Toulouse INP (3EA)</dd>
+          </div>
+          <div>
+            <dt><span class="l-en">Home university</span><span class="l-fr">Université d'origine</span></dt>
+            <dd>UNESP, Sorocaba</dd>
+          </div>
+          <div>
+            <dt><span class="l-en">Based in</span><span class="l-fr">Basé à</span></dt>
+            <dd>Toulouse, France</dd>
+          </div>
+          <div>
+            <dt><span class="l-en">From</span><span class="l-fr">Originaire de</span></dt>
+            <dd><span class="l-en">Sorocaba, Brazil</span><span class="l-fr">Sorocaba, Brésil</span></dd>
+          </div>
+          <div>
+            <dt><span class="l-en">Languages</span><span class="l-fr">Langues</span></dt>
+            <dd><span class="l-en">Portuguese, French, English</span><span class="l-fr">Portugais, français, anglais</span></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EDUCATION ===================== -->
+  <section class="sec" id="education">
+    <div class="wrap">
+      <h2><span class="l-en">Education</span><span class="l-fr">Formation</span></h2>
+      <div class="body">
+        <article class="entry">
+          <div class="when"><span class="l-en">2026 – present</span><span class="l-fr">2026 – aujourd'hui</span></div>
+          <div>
+            <h3><span class="l-en">Engineering studies, Electronics, Electrical Energy and Automatic Control</span><span class="l-fr">Formation d'ingénieur, Électronique, Énergie électrique et Automatique</span></h3>
+            <p class="org">ENSEEIHT, Toulouse INP, <span class="l-en">France</span><span class="l-fr">France</span></p>
+            <p class="l-en">Courses taught in French, including operating systems, computer architecture, electrical energy technology and the modeling of electrical machines.</p>
+            <p class="l-fr">Cours en français, notamment systèmes d'exploitation, architecture des calculateurs, technologie de l'énergie électrique et modélisation des machines électriques.</p>
+            <!-- TODO: exchange or double degree program name (e.g. BRAFITEC), and end date -->
+          </div>
+        </article>
+        <article class="entry">
+          <div class="when"><span class="l-en">In progress</span><span class="l-fr">En cours</span></div>
+          <!-- TODO: replace "In progress" with the years, e.g. 2022 – 2028 (expected) -->
+          <div>
+            <h3><span class="l-en">Bachelor's degree in Control and Automation Engineering</span><span class="l-fr">Cursus d'ingénieur en contrôle et automatisation</span></h3>
+            <p class="org"><span class="l-en">São Paulo State University (UNESP), Sorocaba, Brazil</span><span class="l-fr">Université d'État de São Paulo (UNESP), Sorocaba, Brésil</span></p>
+            <!-- TODO: grade average, language certificates, courses -->
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section class="sec" id="experience">
+    <div class="wrap">
+      <h2><span class="l-en">Experience</span><span class="l-fr">Expérience</span></h2>
+      <div class="body">
+        <article class="entry">
+          <div class="when"><span class="l-en">Since May 2024</span><span class="l-fr">Depuis mai 2024</span></div>
+          <div>
+            <h3><span class="l-en">Fellow, PET-ECA</span><span class="l-fr">Boursier, PET-ECA</span></h3>
+            <p class="org"><span class="l-en">Tutorial Education Program, Control and Automation Engineering, UNESP Sorocaba</span><span class="l-fr">Programme d'éducation tutorielle, ingénierie du contrôle et de l'automatisation, UNESP Sorocaba</span></p>
+            <p class="l-en">PET is a program of the Brazilian Ministry of Education that funds small groups of students who run teaching, research and outreach projects together, with a tutor professor.</p>
+            <p class="l-fr">Le PET est un programme du ministère brésilien de l'Éducation qui finance de petits groupes d'étudiants menant ensemble des projets d'enseignement, de recherche et d'extension, encadrés par un professeur tuteur.</p>
+            <!-- TODO: add a list of what you did in PET-ECA (events, projects, mini-courses...) -->
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <h2><span class="l-en">Projects</span><span class="l-fr">Projets</span></h2>
+      <div class="body">
+        <div class="projects">
+          <article class="project">
+            <h3><span class="l-en">BoB is Back: a line-following robot</span><span class="l-fr">BoB is Back : un robot suiveur de ligne</span></h3>
+            <p class="org"><span class="l-en">Computer architecture, ENSEEIHT</span><span class="l-fr">Architecture des calculateurs, ENSEEIHT</span></p>
+            <p class="l-en">C programming of BoB, a robot built around a NIOS II processor: following a line on the ground, stopping at a safe distance from obstacles, and driving it with a joystick.</p>
+            <p class="l-fr">Programmation en C de BoB, un robot construit autour d'un processeur NIOS II : suivre une ligne au sol, s'arrêter à distance des obstacles et le piloter au joystick.</p>
+            <p class="tools"><b><span class="l-en">Tools</span><span class="l-fr">Outils</span></b> C, NIOS II</p>
+          </article>
+          <article class="project">
+            <h3><span class="l-en">Electrical distribution of a photovoltaic power plant</span><span class="l-fr">Distribution électrique d'une centrale photovoltaïque</span></h3>
+            <p class="org"><span class="l-en">Electrical energy technology, ENSEEIHT, team of two</span><span class="l-fr">Technologie de l'énergie électrique, ENSEEIHT, en binôme</span></p>
+            <p class="l-en">A study of the electrical distribution of a photovoltaic power plant, written up as a concise technical report.</p>
+            <p class="l-fr">Étude de la distribution électrique d'une centrale photovoltaïque, rédigée sous forme de rapport technique concis.</p>
+            <p class="tools"><b><span class="l-en">Tools</span><span class="l-fr">Outils</span></b> LaTeX, Overleaf</p>
+          </article>
+          <article class="project">
+            <h3><span class="l-en">A minishell and a multithreaded sorter in C</span><span class="l-fr">Un minishell et un tri multithread en C</span></h3>
+            <p class="org"><span class="l-en">Operating systems, ENSEEIHT</span><span class="l-fr">Systèmes d'exploitation, ENSEEIHT</span></p>
+            <p class="l-en">Two systems programs in C. A small Unix shell that launches commands with fork and exec and handles signals, and a file sorter parallelized with POSIX threads, synchronized with mutexes and condition variables.</p>
+            <p class="l-fr">Deux programmes système en C : un petit shell Unix qui lance des commandes avec fork et exec et gère les signaux, et un programme de tri de fichiers parallélisé avec des threads POSIX, synchronisés par mutex et variables de condition.</p>
+            <p class="tools"><b><span class="l-en">Tools</span><span class="l-fr">Outils</span></b> C, POSIX</p>
+          </article>
+          <article class="project">
+            <h3><span class="l-en">Infrared spectra: simulation against measurement</span><span class="l-fr">Spectres infrarouges : simulation et mesure</span></h3>
+            <p class="org"><span class="l-en">Scientific article in preparation</span><span class="l-fr">Article scientifique en préparation</span></p>
+            <p class="l-en">I ran the computational simulation of 10OHHHC and compare it with measured mid- and far-infrared spectra (MIR and FIR). The comparison plots are made in Python.</p>
+            <p class="l-fr">J'ai réalisé la simulation numérique du 10OHHHC et je la compare aux spectres infrarouges mesurés dans le moyen et le lointain infrarouge (MIR et FIR). Les graphiques de comparaison sont réalisés en Python.</p>
+            <p class="tools"><b><span class="l-en">Tools</span><span class="l-fr">Outils</span></b> Python, Google Colab</p>
+          </article>
+          <!-- TODO: add photos later, e.g. <img src="assets/img/bob.jpg" alt="..."> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section class="sec" id="skills">
+    <div class="wrap">
+      <h2><span class="l-en">Skills</span><span class="l-fr">Compétences</span></h2>
+      <div class="body">
+        <div class="skills">
+          <div>
+            <h3><span class="l-en">Programming</span><span class="l-fr">Programmation</span></h3>
+            <p><span class="l-en">C for embedded and systems programming (processes, signals, POSIX threads), Python for data and plots</span><span class="l-fr">C embarqué et système (processus, signaux, threads POSIX), Python pour les données et les graphiques</span></p>
+          </div>
+          <div>
+            <h3><span class="l-en">Tools</span><span class="l-fr">Outils</span></h3>
+            <p>LaTeX, Overleaf, Google Colab, NIOS II</p>
+          </div>
+          <div>
+            <h3><span class="l-en">Subjects I study</span><span class="l-fr">Domaines étudiés</span></h3>
+            <p><span class="l-en">Automatic control, embedded systems, electrical energy, modeling of electrical machines</span><span class="l-fr">Automatique, systèmes embarqués, énergie électrique, modélisation des machines électriques</span></p>
+          </div>
+          <div>
+            <h3><span class="l-en">Languages</span><span class="l-fr">Langues</span></h3>
+            <p><span class="l-en">Portuguese (native), French, English</span><span class="l-fr">Portugais (langue maternelle), français, anglais</span></p>
+            <!-- TODO: add levels or certificates (DELF, TOEIC...) -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MOBILITY ===================== -->
+  <section class="sec" id="mobility">
+    <div class="wrap">
+      <h2><span class="l-en">International mobility</span><span class="l-fr">Mobilité internationale</span></h2>
+      <div class="body">
+        <div class="route" aria-label="Sorocaba to Toulouse, about 9,000 km">
+          <div class="city">Sorocaba <small><span class="l-en">UNESP, Brazil</span><span class="l-fr">UNESP, Brésil</span></small></div>
+          <div class="line"><span><span class="l-en">about 9,000 km</span><span class="l-fr">environ 9 000 km</span></span></div>
+          <div class="city to">Toulouse <small>ENSEEIHT, France</small></div>
+        </div>
+        <div>
+          <p class="l-en">In 2026 I moved from Sorocaba to Toulouse to study at ENSEEIHT. Here I take my engineering courses in French, and I write my projects and reports in French too.</p>
+          <p class="l-fr">En 2026, j'ai quitté Sorocaba pour Toulouse afin d'étudier à l'ENSEEIHT. J'y suis mes cours d'ingénieur en français, et je rédige aussi mes projets et mes rapports en français.</p>
+          <!-- TODO: why you chose ENSEEIHT, and the exchange program -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CAREER ===================== -->
+  <section class="sec" id="career">
+    <div class="wrap">
+      <h2><span class="l-en">Career</span><span class="l-fr">Carrière</span></h2>
+      <div class="body">
+        <div>
+          <p class="l-en">My CV and career plans will be published here soon. In the meantime, my LinkedIn profile has the latest information.</p>
+          <p class="l-fr">Mon CV et mon projet professionnel seront bientôt publiés ici. En attendant, mon profil LinkedIn contient les informations les plus récentes.</p>
+          <p><a href="https://www.linkedin.com/in/guilherme-yuiti" target="_blank" rel="noopener">linkedin.com/in/guilherme-yuiti</a></p>
+          <!-- TODO: put the CV PDFs in assets/cv/ and link them here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PITCH ===================== -->
+  <section class="sec" id="pitch">
+    <div class="wrap">
+      <h2>Pitch</h2>
+      <div class="body">
+        <p class="l-en">A short video in which I introduce myself.</p>
+        <p class="l-fr">Une courte vidéo dans laquelle je me présente.</p>
+        <div class="video">
+          <span class="l-en">The video will be published here soon.</span>
+          <span class="l-fr">La vidéo sera publiée ici prochainement.</span>
+        </div>
+        <!-- TODO: replace the box above with the video (YouTube embed or a .mp4 file) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="body">
+        <p class="l-en">For a question about my work or an opportunity, write to me on LinkedIn.</p>
+        <p class="l-fr">Pour une question sur mon travail ou une opportunité, écrivez-moi sur LinkedIn.</p>
+        <ul class="contact-list">
+          <li><a href="https://www.linkedin.com/in/guilherme-yuiti" target="_blank" rel="noopener">linkedin.com/in/guilherme-yuiti</a></li>
+          <!-- TODO: add your e-mail, e.g. <li><a href="mailto:you@example.com">you@example.com</a></li> -->
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Guilherme Yuiti de Queiroz Barbosa</span>
+    <a href="#top"><span class="l-en">Back to top</span><span class="l-fr">Retour en haut</span></a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var titles = {
+      en: "Guilherme Yuiti de Queiroz Barbosa | Engineering portfolio",
+      fr: "Guilherme Yuiti de Queiroz Barbosa | Portfolio d'ingénieur"
+    };
+    var buttons = document.querySelectorAll("[data-set-lang]");
+
+    function apply(lang) {
+      root.classList.toggle("fr", lang === "fr");
+      root.lang = lang;
+      document.title = titles[lang];
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
+      });
+    }
+    apply(root.classList.contains("fr") ? "fr" : "en");
+
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var lang = b.getAttribute("data-set-lang");
+        apply(lang);
+        try { localStorage.setItem("lang", lang); } catch (e) {}
+      });
+    });
+
+    // Mobile menu
+    var menuBtn = document.querySelector(".menu-btn");
+    var nav = document.getElementById("nav");
+    menuBtn.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) {
+        nav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  })();
+</script>
+</body>
+</html>
