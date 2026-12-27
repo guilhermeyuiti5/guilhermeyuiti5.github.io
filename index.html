@@ -3,264 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guilherme Yuiti de Queiroz Barbosa | Engineering portfolio</title>
+<title>Guilherme Yuiti de Queiroz Barbosa | Control engineering portfolio</title>
 <meta name="author" content="Guilherme Yuiti de Queiroz Barbosa">
-<meta name="description" content="Portfolio of Guilherme Yuiti de Queiroz Barbosa, Control and Automation Engineering student at UNESP (Brazil), currently studying at ENSEEIHT, Toulouse INP (France).">
+<meta name="description" content="Portfolio of Guilherme Yuiti de Queiroz Barbosa, Control and Automation Engineering student in a double degree between UNESP (Brazil) and ENSEEIHT, Toulouse INP (France). Open to internships in control systems.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Guilherme Yuiti de Queiroz Barbosa | Engineering portfolio">
-<meta property="og:description" content="Control and Automation Engineering student at UNESP (Brazil), currently studying at ENSEEIHT, Toulouse INP (France).">
+<meta property="og:title" content="Guilherme Yuiti de Queiroz Barbosa | Control engineering portfolio">
+<meta property="og:description" content="Control engineering student, between Sorocaba and Toulouse. Open to internships in control systems.">
 <meta property="og:url" content="https://guilhermeyuiti5.github.io/">
 <link rel="canonical" href="https://guilhermeyuiti5.github.io/">
-<meta name="theme-color" content="#F2F4F3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D4ED8'/%3E%3Cpath d='M5 25 C9 25 10 6 15 7 C19 8 19 14 23 13 C25 12.6 26 12 28 12' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#141B33">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 
 <!--
-  Two languages live side by side in this file:
-  every text exists twice, once inside class="l-en" and once inside class="l-fr".
-  To edit a sentence, change BOTH versions.
-  Lines marked TODO are things to complete later.
+  FILES: index.html (text), style.css (look), script.js (language switch, menu, projects carousel),
+  favicon.svg, the img-*.webp images and the .mp4 videos, all in the same folder.
+
+  HOW TO EDIT THIS FILE
+  Every text exists twice: once inside class="l-en" (English) and once inside class="l-fr" (French).
+  When you change a sentence, change BOTH versions.
+  Comments marked TODO are things to complete later.
 -->
 
-<style>
-:root {
-  --paper: #F2F4F3;
-  --surface: #FFFFFF;
-  --ink: #18212B;
-  --muted: #56616D;
-  --rule: #D3D9DD;
-  --accent: #1D4ED8;
-  --accent-soft: rgba(29, 78, 216, 0.09);
-  --band: rgba(29, 78, 216, 0.10);
-  --max: 1080px;
-  --gutter: 24px;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #12171D;
-    --surface: #1A2129;
-    --ink: #E6EAEE;
-    --muted: #9AA5B1;
-    --rule: #2C3640;
-    --accent: #7FA6F5;
-    --accent-soft: rgba(127, 166, 245, 0.12);
-    --band: rgba(127, 166, 245, 0.14);
-    color-scheme: dark;
-  }
-}
-
-/* Language switch: English by default, French when <html> has class "fr" */
-html:not(.fr) .l-fr,
-html.fr .l-en { display: none !important; }
-
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
-h1, h2, h3 { line-height: 1.15; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
-p { margin: 0 0 1em; max-width: 66ch; }
-p:last-child { margin-bottom: 0; }
-
-.skip {
-  position: absolute; left: 12px; top: -48px;
-  background: var(--ink); color: var(--paper);
-  padding: 8px 14px; border-radius: 6px; z-index: 50; text-decoration: none;
-}
-.skip:focus { top: 12px; }
-
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-
-/* ---------- Top bar ---------- */
-.bar {
-  position: sticky; top: 0; z-index: 20;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--rule);
-}
-.bar .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
-.brand { font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
-.nav { display: flex; gap: 18px; margin-left: auto; }
-.nav a { color: var(--muted); text-decoration: none; font-size: 0.9375rem; white-space: nowrap; }
-.nav a:hover { color: var(--ink); }
-.lang {
-  display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 2px;
-  flex-shrink: 0;
-}
-.lang button {
-  font: inherit; font-size: 0.8125rem; font-weight: 600;
-  border: 0; background: transparent; color: var(--muted);
-  padding: 3px 10px; border-radius: 999px; cursor: pointer;
-}
-.lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.menu-btn {
-  display: none; font: inherit; font-size: 0.9375rem;
-  background: transparent; color: var(--ink);
-  border: 1px solid var(--rule); border-radius: 6px; padding: 4px 12px; cursor: pointer;
-}
-
-@media (max-width: 900px) {
-  .menu-btn { display: inline-block; margin-left: auto; }
-  .nav {
-    display: none; position: absolute; top: 60px; left: 0; right: 0;
-    flex-direction: column; gap: 0;
-    background: var(--paper); border-bottom: 1px solid var(--rule);
-    padding: 8px var(--gutter) 16px;
-  }
-  .nav.open { display: flex; }
-  .nav a { padding: 10px 0; font-size: 1rem; border-bottom: 1px solid var(--rule); }
-  .nav a:last-child { border-bottom: 0; }
-}
-
-/* ---------- Hero ---------- */
-.hero { padding: 72px 0 64px; }
-.hero .wrap {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 56px; align-items: center;
-}
-.hero h1 {
-  font-size: clamp(2.4rem, 5.2vw, 3.9rem);
-  font-weight: 600; letter-spacing: -0.025em; line-height: 1.02;
-}
-.hero h1 .rest { display: block; color: var(--muted); font-weight: 500; }
-.lede { font-size: 1.1875rem; margin-top: 24px; max-width: 34ch; }
-.where { margin-top: 14px; color: var(--muted); font-size: 0.9375rem; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.btn {
-  display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.9375rem;
-  padding: 11px 20px; border-radius: 8px; border: 1px solid var(--ink);
-}
-.btn.primary { background: var(--ink); color: var(--paper); }
-.btn.ghost { color: var(--ink); }
-.btn:hover { text-decoration: none; }
-.btn.primary:hover { background: var(--accent); border-color: var(--accent); }
-.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
-
-.plot {
-  margin: 0; background: var(--surface); border: 1px solid var(--rule);
-  border-radius: 14px; padding: 18px 18px 14px;
-}
-.plot svg { display: block; width: 100%; height: auto; }
-.plot figcaption { color: var(--muted); font-size: 0.875rem; margin-top: 8px; line-height: 1.5; }
-.ax { stroke: var(--muted); stroke-width: 1; fill: none; }
-.sp { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
-.lbl { fill: var(--muted); font-size: 12px; font-family: inherit; }
-.lbl.strong { fill: var(--ink); font-weight: 600; }
-.band { fill: var(--band); }
-.curve {
-  fill: none; stroke: var(--accent); stroke-width: 2.6;
-  stroke-linecap: round; stroke-linejoin: round;
-  stroke-dasharray: 1; stroke-dashoffset: 0;
-}
-.peak { fill: var(--accent); }
-.late { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .js .curve { animation: draw 1.8s cubic-bezier(.45,.05,.25,1) .25s both; }
-  .js .late { animation: appear .5s ease 1.6s both; }
-}
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
-
-/* ---------- Sections ---------- */
-.sec { border-top: 1px solid var(--rule); padding: 64px 0; }
-.sec .wrap { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 40px; }
-.sec h2 { font-size: 1.375rem; position: sticky; top: 88px; align-self: start; }
-.body > * + * { margin-top: 28px; }
-
-.facts {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 18px 28px; margin: 0;
-  background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 24px;
-}
-.facts dt { color: var(--muted); font-size: 0.875rem; }
-.facts dd { margin: 2px 0 0; font-weight: 500; }
-
-.entry { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 20px; }
-.entry + .entry { margin-top: 36px; }
-.when { color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; padding-top: 2px; }
-.entry h3 { font-size: 1.1875rem; }
-.org { color: var(--muted); margin: 4px 0 12px; }
-
-.projects { display: grid; gap: 0; border-top: 1px solid var(--rule); }
-.project { padding: 26px 0; border-bottom: 1px solid var(--rule); }
-.project h3 { font-size: 1.1875rem; }
-.project .org { margin-bottom: 10px; }
-.tools { margin-top: 12px; font-size: 0.9375rem; color: var(--muted); }
-.tools b { color: var(--ink); font-weight: 600; }
-
-.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px; }
-.skills h3 { font-size: 1rem; margin-bottom: 6px; }
-.skills p { color: var(--muted); }
-
-.route {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px;
-  background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 24px;
-}
-.route .city { font-weight: 600; font-size: 1.125rem; }
-.route .city small { display: block; font-weight: 400; color: var(--muted); font-size: 0.875rem; }
-.route .city.to { text-align: right; }
-.route .line { position: relative; height: 22px; }
-.route .line::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 50%;
-  border-top: 2px dashed var(--accent); opacity: .6;
-}
-.route .line span {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  background: var(--surface); padding: 0 10px; color: var(--muted); font-size: 0.875rem; white-space: nowrap;
-}
-
-.video {
-  aspect-ratio: 16 / 9; max-width: 640px;
-  border: 1px dashed var(--rule); border-radius: 12px; background: var(--surface);
-  display: grid; place-items: center; text-align: center; color: var(--muted); padding: 24px;
-}
-
-.contact-list { list-style: none; padding: 0; margin: 0; }
-.contact-list li { font-size: 1.125rem; font-weight: 500; }
-
-footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; color: var(--muted); font-size: 0.875rem; }
-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-footer a { color: var(--muted); }
-
-/* ---------- Small screens ---------- */
-@media (max-width: 860px) {
-  .hero { padding: 44px 0 48px; }
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .sec { padding: 48px 0; }
-  .sec .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .sec h2 { position: static; }
-}
-@media (max-width: 560px) {
-  :root { --gutter: 16px; }
-  .entry { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .route { grid-template-columns: minmax(0, 1fr); text-align: left; gap: 10px; }
-  .route .city.to { text-align: left; }
-  .route .line { height: 28px; }
-  .route .line span { left: 0; transform: translate(0, -50%); padding-left: 0; }
-  .brand .rest { display: none; }
-}
-</style>
+<link rel="stylesheet" href="style.css">
 <script>
   // Pick the language before the page paints: ?lang=fr, then a saved choice, then the browser language.
   (function () {
     var root = document.documentElement, lang = "en";
-    root.classList.add("js");
     try {
       var q = new URLSearchParams(location.search).get("lang");
       var saved = localStorage.getItem("lang");
@@ -273,361 +44,546 @@ footer a { color: var(--muted); }
   })();
 </script>
 </head>
-<body id="top">
+<body>
 <a class="skip" href="#main"><span class="l-en">Skip to content</span><span class="l-fr">Aller au contenu</span></a>
 
-<header class="bar">
-  <div class="wrap">
-    <a class="brand" href="#top">Guilherme Yuiti<span class="rest"> Barbosa</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Sections">
+<!-- Phone and tablet bar -->
+<header class="mbar">
+  <a class="brand" href="#about"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#2448C8"/><path d="M5 25 C9 25 10 6 15 7 C19 8 19 14 23 13 C25 12.6 26 12 28 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Guilherme Yuiti</span></a>
+  <div class="lang" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+  </div>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="index">Menu</button>
+</header>
+
+<div class="shell">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="side">
+    <div class="side-top">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#2448C8"/><path d="M5 25 C9 25 10 6 15 7 C19 8 19 14 23 13 C25 12.6 26 12 28 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="lang" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+      </div>
+    </div>
+    <!-- TODO: when the photo is ready, replace the <span class="initials"> with
+         <img src="photo.jpg" alt="Guilherme Yuiti"> (or the embedded version Claude prepares) -->
+    <div class="photo"><span class="initials" aria-hidden="true">GY</span></div>
+    <div class="who">
+      <h1>Guilherme Yuiti <span style="display:block">de Queiroz Barbosa</span></h1>
+      <p class="role">
+        <span class="l-en">Control and Automation Engineering student. Double degree UNESP and ENSEEIHT, based in Toulouse.</span>
+        <span class="l-fr">Étudiant en ingénierie de contrôle et d'automatisation. Double diplôme UNESP et ENSEEIHT, basé à Toulouse.</span>
+      </p>
+      <span class="plate"><span class="l-en">Open to internships</span><span class="l-fr">Disponible pour un stage</span></span>
+    </div>
+
+    <nav class="index" id="index" aria-label="Sections">
       <a href="#about"><span class="l-en">About</span><span class="l-fr">À propos</span></a>
+      <a href="#projects"><span class="l-en">Projects</span><span class="l-fr">Projets</span></a>
       <a href="#education"><span class="l-en">Education</span><span class="l-fr">Formation</span></a>
       <a href="#experience"><span class="l-en">Experience</span><span class="l-fr">Expérience</span></a>
-      <a href="#projects"><span class="l-en">Projects</span><span class="l-fr">Projets</span></a>
+      <a href="#teaching"><span class="l-en">Teaching and mentoring</span><span class="l-fr">Enseignement et mentorat</span></a>
       <a href="#skills"><span class="l-en">Skills</span><span class="l-fr">Compétences</span></a>
-      <a href="#mobility"><span class="l-en">Mobility</span><span class="l-fr">Mobilité</span></a>
+      <a href="#mobility"><span class="l-en">International mobility</span><span class="l-fr">Mobilité internationale</span></a>
       <a href="#career"><span class="l-en">Career</span><span class="l-fr">Carrière</span></a>
       <a href="#pitch">Pitch</a>
       <a href="#contact">Contact</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language / Langue">
-      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+
+    <div class="side-foot">
+      <ul class="side-links">
+        <li><a href="mailto:guilherme.yuiti@unesp.br">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/guilherme-yuiti" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="http://lattes.cnpq.br/8887904717458604" target="_blank" rel="noopener">Lattes</a></li>
+      </ul>
     </div>
-  </div>
-</header>
+  </aside>
 
-<main id="main">
+  <div>
+  <main id="main">
 
-  <!-- ===================== HERO ===================== -->
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Guilherme Yuiti <span class="rest">de Queiroz Barbosa</span></h1>
-        <p class="lede">
-          <span class="l-en">Control and Automation Engineering student at UNESP, in Brazil, currently studying at ENSEEIHT, Toulouse INP. I work across embedded C, systems programming and electrical energy.</span>
-          <span class="l-fr">Étudiant en ingénierie du contrôle et de l'automatisation à l'UNESP, au Brésil, actuellement à l'ENSEEIHT, Toulouse INP. Je travaille entre le C embarqué, la programmation système et l'énergie électrique.</span>
-        </p>
-        <p class="where">
-          <span class="l-en">Based in Toulouse, France. From Sorocaba, Brazil.</span>
-          <span class="l-fr">Basé à Toulouse, en France. Originaire de Sorocaba, au Brésil.</span>
-        </p>
-        <div class="actions">
-          <a class="btn primary" href="https://www.linkedin.com/in/guilherme-yuiti" target="_blank" rel="noopener">
-            <span class="l-en">See my LinkedIn</span><span class="l-fr">Voir mon LinkedIn</span>
-          </a>
-          <a class="btn ghost" href="#projects">
-            <span class="l-en">See my projects</span><span class="l-fr">Voir mes projets</span>
-          </a>
-        </div>
+    <!-- ===================== ABOUT ===================== -->
+    <section class="sec" id="about">
+      <p class="statement">
+        <span class="l-en">Control engineering student, between Sorocaba and Toulouse.</span>
+        <span class="l-fr">Étudiant ingénieur en automatique, entre Sorocaba et Toulouse.</span>
+      </p>
+      <p class="lead l-en">I study Control and Automation Engineering at UNESP, in Brazil, and I am now in a double degree at ENSEEIHT, Toulouse INP. I'm looking for an internship in control systems, in industry or in a research lab.</p>
+      <p class="lead l-fr">J'étudie l'ingénierie de contrôle et d'automatisation à l'UNESP, au Brésil, et je suis en double diplôme à l'ENSEEIHT, Toulouse INP. Je recherche un stage en automatique, en entreprise ou en laboratoire de recherche.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects"><span class="l-en">See my projects</span><span class="l-fr">Voir mes projets</span></a>
+        <a class="btn ghost" href="#contact"><span class="l-en">Contact me</span><span class="l-fr">Me contacter</span></a>
       </div>
-
-      <figure class="plot">
-        <svg viewBox="0 0 480 290" role="img" aria-labelledby="plot-title">
-          <title id="plot-title">Step response of a second-order system / Réponse indicielle d'un système du second ordre</title>
-          <!-- ±5 % settling band -->
-          <rect class="band" x="48" y="113.5" width="408" height="13"/>
-          <!-- axes -->
-          <line class="ax" x1="48" y1="262" x2="48" y2="40"/>
-          <line class="ax" x1="40" y1="250" x2="462" y2="250"/>
-          <path class="ax" d="M458 246 L464 250 L458 254"/>
-          <path class="ax" d="M44 46 L48 40 L52 46"/>
-          <text class="lbl" x="466" y="268" text-anchor="end">t</text>
-          <text class="lbl" x="56" y="44">y(t)</text>
-          <!-- setpoint -->
-          <line class="sp" x1="48" y1="120" x2="456" y2="120"/>
-          <text class="lbl" x="452" y="108" text-anchor="end"><tspan class="l-en">setpoint</tspan><tspan class="l-fr">consigne</tspan></text>
-          <text class="lbl" x="452" y="144" text-anchor="end">±5 %</text>
-          <!-- settling time -->
-          <g class="late">
-            <line class="sp" x1="315.9" y1="126.5" x2="315.9" y2="250"/>
-            <text class="lbl" x="315.9" y="268" text-anchor="middle">t<tspan dy="3" font-size="9">s</tspan></text>
-          </g>
-          <!-- response -->
-          <path class="curve" pathLength="1" d="M48.0 250.0 L50.5 249.6 L53.1 248.6 L55.6 246.9 L58.2 244.6 L60.8 241.7 L63.3 238.3 L65.8 234.4 L68.4 230.1 L71.0 225.5 L73.5 220.4 L76.0 215.1 L78.6 209.6 L81.2 203.8 L83.7 197.9 L86.2 191.8 L88.8 185.7 L91.3 179.5 L93.9 173.3 L96.4 167.1 L99.0 161.0 L101.6 155.0 L104.1 149.1 L106.7 143.3 L109.2 137.7 L111.8 132.3 L114.3 127.1 L116.8 122.1 L119.4 117.4 L122.0 112.9 L124.5 108.7 L127.0 104.8 L129.6 101.2 L132.2 97.8 L134.7 94.7 L137.2 92.0 L139.8 89.5 L142.4 87.3 L144.9 85.4 L147.4 83.8 L150.0 82.5 L152.6 81.5 L155.1 80.7 L157.6 80.1 L160.2 79.9 L162.8 79.8 L165.3 80.0 L167.9 80.4 L170.4 81.0 L172.9 81.7 L175.5 82.7 L178.1 83.7 L180.6 85.0 L183.2 86.3 L185.7 87.8 L188.2 89.4 L190.8 91.1 L193.3 92.8 L195.9 94.6 L198.4 96.4 L201.0 98.3 L203.6 100.2 L206.1 102.1 L208.7 104.1 L211.2 106.0 L213.8 107.8 L216.3 109.7 L218.9 111.5 L221.4 113.3 L224.0 115.0 L226.5 116.7 L229.0 118.2 L231.6 119.8 L234.1 121.2 L236.7 122.6 L239.2 123.8 L241.8 125.0 L244.4 126.1 L246.9 127.1 L249.5 128.1 L252.0 128.9 L254.5 129.6 L257.1 130.3 L259.6 130.8 L262.2 131.3 L264.8 131.7 L267.3 132.0 L269.9 132.2 L272.4 132.4 L275.0 132.4 L277.5 132.4 L280.0 132.3 L282.6 132.2 L285.1 132.0 L287.7 131.8 L290.2 131.5 L292.8 131.1 L295.4 130.7 L297.9 130.3 L300.5 129.8 L303.0 129.3 L305.6 128.8 L308.1 128.3 L310.6 127.7 L313.2 127.1 L315.8 126.5 L318.3 125.9 L320.9 125.4 L323.4 124.8 L325.9 124.2 L328.5 123.6 L331.1 123.0 L333.6 122.5 L336.1 121.9 L338.7 121.4 L341.2 120.9 L343.8 120.4 L346.4 119.9 L348.9 119.5 L351.4 119.1 L354.0 118.7 L356.6 118.3 L359.1 118.0 L361.6 117.7 L364.2 117.4 L366.8 117.2 L369.3 117.0 L371.9 116.8 L374.4 116.6 L376.9 116.5 L379.5 116.4 L382.1 116.3 L384.6 116.2 L387.1 116.2 L389.7 116.2 L392.2 116.2 L394.8 116.2 L397.3 116.2 L399.9 116.3 L402.5 116.4 L405.0 116.5 L407.5 116.6 L410.1 116.7 L412.7 116.9 L415.2 117.0 L417.8 117.2 L420.3 117.3 L422.8 117.5 L425.4 117.7 L428.0 117.9 L430.5 118.0 L433.0 118.2 L435.6 118.4 L438.2 118.6 L440.7 118.8 L443.2 118.9 L445.8 119.1 L448.3 119.3 L450.9 119.5 L453.5 119.6 L456.0 119.8"/>
-          <!-- overshoot -->
-          <g class="late">
-            <circle class="peak" cx="162" cy="79.8" r="4"/>
-            <text class="lbl strong" x="172" y="66"><tspan class="l-en">31 % overshoot</tspan><tspan class="l-fr">dépassement de 31 %</tspan></text>
-          </g>
-        </svg>
-        <figcaption>
-          <span class="l-en">Step response of a second-order system with damping ratio ζ = 0.35: it overshoots by 31 %, then settles inside the ±5 % band around the setpoint.</span>
-          <span class="l-fr">Réponse indicielle d'un système du second ordre, de coefficient d'amortissement ζ = 0,35 : un dépassement de 31 %, puis la sortie se stabilise dans la bande de ±5 % autour de la consigne.</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ===================== ABOUT ===================== -->
-  <section class="sec" id="about">
-    <div class="wrap">
-      <h2><span class="l-en">About me</span><span class="l-fr">À propos</span></h2>
-      <div class="body">
+      <div class="about-more">
         <div>
-          <p class="l-en">I'm Guilherme, a Control and Automation Engineering student at São Paulo State University (UNESP), on the Sorocaba campus. Since 2026 I have been studying at ENSEEIHT, Toulouse INP, in the Electronics, Electrical Energy and Automatic Control department (3EA), where all my courses are taught in French.</p>
-          <p class="l-fr">Je m'appelle Guilherme. Je suis étudiant en ingénierie du contrôle et de l'automatisation à l'Université d'État de São Paulo (UNESP), sur le campus de Sorocaba. Depuis 2026, j'étudie à l'ENSEEIHT, Toulouse INP, dans le département Électronique, Énergie électrique et Automatique (3EA), où tous mes cours ont lieu en français.</p>
-          <p class="l-en">In Brazil, I have been a fellow of PET-ECA, the Tutorial Education Program of my engineering course, since May 2024.</p>
-          <p class="l-fr">Au Brésil, je suis boursier du PET-ECA, le Programme d'éducation tutorielle de ma formation, depuis mai 2024.</p>
-          <!-- TODO: one or two sentences about what you enjoy in engineering -->
+          <p class="l-en">Control is the field I want to build my career in, from modelling a process to designing its controller and implementing it on embedded hardware. At ENSEEIHT I study in the Electronics, Electrical Energy and Automatic Control department (3EA), with all my courses in French.</p>
+          <p class="l-fr">L'automatique est le domaine dans lequel je veux construire ma carrière, de la modélisation d'un procédé à la conception de sa commande et à son implantation sur du matériel embarqué. À l'ENSEEIHT, j'étudie dans le département Électronique, Énergie électrique et Automatique (3EA), avec tous mes cours en français.</p>
         </div>
-        <dl class="facts">
-          <div>
-            <dt><span class="l-en">Studying at</span><span class="l-fr">Formation actuelle</span></dt>
-            <dd>ENSEEIHT, Toulouse INP (3EA)</dd>
-          </div>
-          <div>
-            <dt><span class="l-en">Home university</span><span class="l-fr">Université d'origine</span></dt>
-            <dd>UNESP, Sorocaba</dd>
-          </div>
-          <div>
-            <dt><span class="l-en">Based in</span><span class="l-fr">Basé à</span></dt>
-            <dd>Toulouse, France</dd>
-          </div>
-          <div>
-            <dt><span class="l-en">From</span><span class="l-fr">Originaire de</span></dt>
-            <dd><span class="l-en">Sorocaba, Brazil</span><span class="l-fr">Sorocaba, Brésil</span></dd>
-          </div>
-          <div>
-            <dt><span class="l-en">Languages</span><span class="l-fr">Langues</span></dt>
-            <dd><span class="l-en">Portuguese, French, English</span><span class="l-fr">Portugais, français, anglais</span></dd>
-          </div>
-        </dl>
+        <div>
+          <p class="l-en">Alongside my courses, I spent two years in PET-ECA, the tutorial education group of my course, and since 2024 I have been a teaching assistant and a mentor for first-year students.</p>
+          <p class="l-fr">En parallèle de mes cours, j'ai passé deux ans au PET-ECA, le groupe d'éducation tutorielle de ma formation, et depuis 2024 je suis moniteur et mentor d'étudiants de première année.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===================== EDUCATION ===================== -->
-  <section class="sec" id="education">
-    <div class="wrap">
-      <h2><span class="l-en">Education</span><span class="l-fr">Formation</span></h2>
-      <div class="body">
-        <article class="entry">
-          <div class="when"><span class="l-en">2026 – present</span><span class="l-fr">2026 – aujourd'hui</span></div>
-          <div>
-            <h3><span class="l-en">Engineering studies, Electronics, Electrical Energy and Automatic Control</span><span class="l-fr">Formation d'ingénieur, Électronique, Énergie électrique et Automatique</span></h3>
-            <p class="org">ENSEEIHT, Toulouse INP, <span class="l-en">France</span><span class="l-fr">France</span></p>
-            <p class="l-en">Courses taught in French, including operating systems, computer architecture, electrical energy technology and the modeling of electrical machines.</p>
-            <p class="l-fr">Cours en français, notamment systèmes d'exploitation, architecture des calculateurs, technologie de l'énergie électrique et modélisation des machines électriques.</p>
-            <!-- TODO: exchange or double degree program name (e.g. BRAFITEC), and end date -->
-          </div>
-        </article>
-        <article class="entry">
-          <div class="when"><span class="l-en">In progress</span><span class="l-fr">En cours</span></div>
-          <!-- TODO: replace "In progress" with the years, e.g. 2022 – 2028 (expected) -->
-          <div>
-            <h3><span class="l-en">Bachelor's degree in Control and Automation Engineering</span><span class="l-fr">Cursus d'ingénieur en contrôle et automatisation</span></h3>
-            <p class="org"><span class="l-en">São Paulo State University (UNESP), Sorocaba, Brazil</span><span class="l-fr">Université d'État de São Paulo (UNESP), Sorocaba, Brésil</span></p>
-            <!-- TODO: grade average, language certificates, courses -->
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== EXPERIENCE ===================== -->
-  <section class="sec" id="experience">
-    <div class="wrap">
-      <h2><span class="l-en">Experience</span><span class="l-fr">Expérience</span></h2>
-      <div class="body">
-        <article class="entry">
-          <div class="when"><span class="l-en">Since May 2024</span><span class="l-fr">Depuis mai 2024</span></div>
-          <div>
-            <h3><span class="l-en">Fellow, PET-ECA</span><span class="l-fr">Boursier, PET-ECA</span></h3>
-            <p class="org"><span class="l-en">Tutorial Education Program, Control and Automation Engineering, UNESP Sorocaba</span><span class="l-fr">Programme d'éducation tutorielle, ingénierie du contrôle et de l'automatisation, UNESP Sorocaba</span></p>
-            <p class="l-en">PET is a program of the Brazilian Ministry of Education that funds small groups of students who run teaching, research and outreach projects together, with a tutor professor.</p>
-            <p class="l-fr">Le PET est un programme du ministère brésilien de l'Éducation qui finance de petits groupes d'étudiants menant ensemble des projets d'enseignement, de recherche et d'extension, encadrés par un professeur tuteur.</p>
-            <!-- TODO: add a list of what you did in PET-ECA (events, projects, mini-courses...) -->
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== PROJECTS ===================== -->
-  <section class="sec" id="projects">
-    <div class="wrap">
+    <!-- ===================== PROJECTS ===================== -->
+    <section class="sec" id="projects">
       <h2><span class="l-en">Projects</span><span class="l-fr">Projets</span></h2>
-      <div class="body">
-        <div class="projects">
-          <article class="project">
-            <h3><span class="l-en">BoB is Back: a line-following robot</span><span class="l-fr">BoB is Back : un robot suiveur de ligne</span></h3>
-            <p class="org"><span class="l-en">Computer architecture, ENSEEIHT</span><span class="l-fr">Architecture des calculateurs, ENSEEIHT</span></p>
-            <p class="l-en">C programming of BoB, a robot built around a NIOS II processor: following a line on the ground, stopping at a safe distance from obstacles, and driving it with a joystick.</p>
-            <p class="l-fr">Programmation en C de BoB, un robot construit autour d'un processeur NIOS II : suivre une ligne au sol, s'arrêter à distance des obstacles et le piloter au joystick.</p>
-            <p class="tools"><b><span class="l-en">Tools</span><span class="l-fr">Outils</span></b> C, NIOS II</p>
-          </article>
-          <article class="project">
-            <h3><span class="l-en">Electrical distribution of a photovoltaic power plant</span><span class="l-fr">Distribution électrique d'une centrale photovoltaïque</span></h3>
-            <p class="org"><span class="l-en">Electrical energy technology, ENSEEIHT, team of two</span><span class="l-fr">Technologie de l'énergie électrique, ENSEEIHT, en binôme</span></p>
-            <p class="l-en">A study of the electrical distribution of a photovoltaic power plant, written up as a concise technical report.</p>
-            <p class="l-fr">Étude de la distribution électrique d'une centrale photovoltaïque, rédigée sous forme de rapport technique concis.</p>
-            <p class="tools"><b><span class="l-en">Tools</span><span class="l-fr">Outils</span></b> LaTeX, Overleaf</p>
-          </article>
-          <article class="project">
-            <h3><span class="l-en">A minishell and a multithreaded sorter in C</span><span class="l-fr">Un minishell et un tri multithread en C</span></h3>
-            <p class="org"><span class="l-en">Operating systems, ENSEEIHT</span><span class="l-fr">Systèmes d'exploitation, ENSEEIHT</span></p>
-            <p class="l-en">Two systems programs in C. A small Unix shell that launches commands with fork and exec and handles signals, and a file sorter parallelized with POSIX threads, synchronized with mutexes and condition variables.</p>
-            <p class="l-fr">Deux programmes système en C : un petit shell Unix qui lance des commandes avec fork et exec et gère les signaux, et un programme de tri de fichiers parallélisé avec des threads POSIX, synchronisés par mutex et variables de condition.</p>
-            <p class="tools"><b><span class="l-en">Tools</span><span class="l-fr">Outils</span></b> C, POSIX</p>
-          </article>
-          <article class="project">
-            <h3><span class="l-en">Infrared spectra: simulation against measurement</span><span class="l-fr">Spectres infrarouges : simulation et mesure</span></h3>
-            <p class="org"><span class="l-en">Scientific article in preparation</span><span class="l-fr">Article scientifique en préparation</span></p>
-            <p class="l-en">I ran the computational simulation of 10OHHHC and compare it with measured mid- and far-infrared spectra (MIR and FIR). The comparison plots are made in Python.</p>
-            <p class="l-fr">J'ai réalisé la simulation numérique du 10OHHHC et je la compare aux spectres infrarouges mesurés dans le moyen et le lointain infrarouge (MIR et FIR). Les graphiques de comparaison sont réalisés en Python.</p>
-            <p class="tools"><b><span class="l-en">Tools</span><span class="l-fr">Outils</span></b> Python, Google Colab</p>
-          </article>
-          <!-- TODO: add photos later, e.g. <img src="assets/img/bob.jpg" alt="..."> -->
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ===================== SKILLS ===================== -->
-  <section class="sec" id="skills">
-    <div class="wrap">
-      <h2><span class="l-en">Skills</span><span class="l-fr">Compétences</span></h2>
-      <div class="body">
-        <div class="skills">
-          <div>
-            <h3><span class="l-en">Programming</span><span class="l-fr">Programmation</span></h3>
-            <p><span class="l-en">C for embedded and systems programming (processes, signals, POSIX threads), Python for data and plots</span><span class="l-fr">C embarqué et système (processus, signaux, threads POSIX), Python pour les données et les graphiques</span></p>
+      <!-- Projects are shown one at a time. To add a project: copy one <article class="case slide"> block,
+           give it a new id, and add a matching button in the "car-tabs" list below. -->
+      <div class="carousel" aria-roledescription="carousel" aria-label="Projects / Projets">
+        <div class="car-nav">
+          <div class="car-tabs" role="tablist" aria-label="Projects / Projets">
+            <button type="button" role="tab" id="tab-pi" aria-controls="pi" aria-selected="true"><small><span class="l-en">Project</span><span class="l-fr">Projet</span></small><span class="l-en">Coupled tanks</span><span class="l-fr">Réservoirs couplés</span></button>
+            <button type="button" role="tab" id="tab-bb" aria-controls="bb" aria-selected="false" tabindex="-1"><small><span class="l-en">Lab experiment</span><span class="l-fr">TP</span></small><span class="l-en">Ball and beam</span><span class="l-fr">Bille sur rail</span></button>
+            <button type="button" role="tab" id="tab-ip" aria-controls="ip" aria-selected="false" tabindex="-1"><small><span class="l-en">Lab experiment</span><span class="l-fr">TP</span></small><span class="l-en">Inverted pendulum</span><span class="l-fr">Pendule inversé</span></button>
           </div>
-          <div>
-            <h3><span class="l-en">Tools</span><span class="l-fr">Outils</span></h3>
-            <p>LaTeX, Overleaf, Google Colab, NIOS II</p>
-          </div>
-          <div>
-            <h3><span class="l-en">Subjects I study</span><span class="l-fr">Domaines étudiés</span></h3>
-            <p><span class="l-en">Automatic control, embedded systems, electrical energy, modeling of electrical machines</span><span class="l-fr">Automatique, systèmes embarqués, énergie électrique, modélisation des machines électriques</span></p>
-          </div>
-          <div>
-            <h3><span class="l-en">Languages</span><span class="l-fr">Langues</span></h3>
-            <p><span class="l-en">Portuguese (native), French, English</span><span class="l-fr">Portugais (langue maternelle), français, anglais</span></p>
-            <!-- TODO: add levels or certificates (DELF, TOEIC...) -->
+          <div class="car-arrows">
+            <button type="button" class="car-prev" aria-label="Previous project / Projet précédent"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="car-count" aria-live="polite"></span>
+            <button type="button" class="car-next" aria-label="Next project / Projet suivant"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ===================== MOBILITY ===================== -->
-  <section class="sec" id="mobility">
-    <div class="wrap">
-      <h2><span class="l-en">International mobility</span><span class="l-fr">Mobilité internationale</span></h2>
-      <div class="body">
-        <div class="route" aria-label="Sorocaba to Toulouse, about 9,000 km">
-          <div class="city">Sorocaba <small><span class="l-en">UNESP, Brazil</span><span class="l-fr">UNESP, Brésil</span></small></div>
-          <div class="line"><span><span class="l-en">about 9,000 km</span><span class="l-fr">environ 9 000 km</span></span></div>
-          <div class="city to">Toulouse <small>ENSEEIHT, France</small></div>
+        <!-- Slide 1: Projeto Integrador (UNESP, 2025) -->
+        <article class="case slide" id="pi" role="tabpanel" aria-labelledby="tab-pi">
+        <h3><span class="l-en">Digital twin for the level control of two coupled tanks</span><span class="l-fr">Jumeau numérique pour la régulation de niveau de deux réservoirs couplés</span></h3>
+        <p class="meta"><span class="l-en">Integrator project, Control Laboratory I and Computer Systems, UNESP, 2025, team of eight</span><span class="l-fr">Projet intégrateur, Laboratoire de commande I et Systèmes informatiques, UNESP, 2025, équipe de huit</span></p>
+
+        <div class="scheme-row">
+          <figure class="figure scheme">
+          <img src="img-dts200.webp" width="778" height="417" alt="Diagram of the Amira DTS200 bench: three tanks T1, T3 and T2 side by side, pumps P1 and P2 at the ends, coupling valves between the tanks and outlet valves under each tank, with levels h1, h3 and h2">
+          <figcaption>
+            <span class="l-en">The Amira DTS200 three-tank bench. The project uses tanks T1 and T3: pump P1 fills T1, which drains into T3 through a coupling valve, and T3 empties into the reservoir. Diagram from the DTS200 documentation (labels in Portuguese).</span>
+            <span class="l-fr">Le banc à trois réservoirs Amira DTS200. Le projet utilise les réservoirs T1 et T3 : la pompe P1 remplit T1, qui se vide dans T3 par une vanne de couplage, et T3 se vide dans le bac. Schéma issu de la documentation du DTS200 (légendes en portugais).</span>
+          </figcaption>
+        </figure>
+          <!-- Video file: tanque.mp4, in the same folder as index.html -->
+          <figure class="figure">
+            <video class="vvideo" controls playsinline muted preload="metadata" width="478" height="850" poster="img-poster-tanque.webp">
+              <source src="tanque.mp4" type="video/mp4">
+            </video>
+            <figcaption><span class="l-en">A tank of the bench in closed loop: the level rises and settles at its setpoint.</span><span class="l-fr">Un réservoir du banc en boucle fermée : le niveau monte puis se stabilise à sa consigne.</span></figcaption>
+          </figure>
         </div>
-        <div>
-          <p class="l-en">In 2026 I moved from Sorocaba to Toulouse to study at ENSEEIHT. Here I take my engineering courses in French, and I write my projects and reports in French too.</p>
-          <p class="l-fr">En 2026, j'ai quitté Sorocaba pour Toulouse afin d'étudier à l'ENSEEIHT. J'y suis mes cours d'ingénieur en français, et je rédige aussi mes projets et mes rapports en français.</p>
-          <!-- TODO: why you chose ENSEEIHT, and the exchange program -->
+
+        <div class="problem">
+          <div>
+            <p class="l-en">The goal was to hold the water level h₃ of tank 3 at its setpoint by driving the pump of tank 1. An ESP32 runs the controller, and a web system supervises the plant, stores its measurements and sends it new setpoints.</p>
+            <p class="l-fr">L'objectif était de maintenir le niveau d'eau h₃ du réservoir 3 à sa consigne en pilotant la pompe du réservoir 1. Un ESP32 exécute le correcteur, et un système web supervise le procédé, enregistre ses mesures et lui envoie de nouvelles consignes.</p>
+            <p class="l-en">We compared three PID designs on the linearised model. The one tuned by pole placement met the specification with margin.</p>
+            <p class="l-fr">Nous avons comparé trois réglages de PID sur le modèle linéarisé. Celui réglé par placement de pôles respecte le cahier des charges avec de la marge.</p>
+          </div>
+          <div>
+            <table class="spec">
+              <caption><span class="l-en">Pole-placement PID, step response</span><span class="l-fr">PID par placement de pôles, réponse indicielle</span></caption>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="l-en">Criterion</span><span class="l-fr">Critère</span></th>
+                  <th scope="col"><span class="l-en">Required</span><span class="l-fr">Exigé</span></th>
+                  <th scope="col"><span class="l-en">Achieved</span><span class="l-fr">Obtenu</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span class="l-en">Overshoot</span><span class="l-fr">Dépassement</span></th>
+                  <td>≤ 5 %</td>
+                  <td class="got"><span class="l-en">1.7 %</span><span class="l-fr">1,7 %</span><span class="met"><span class="l-en">met</span><span class="l-fr">respecté</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="l-en">Settling time (2 %)</span><span class="l-fr">Temps de réponse à 2 %</span></th>
+                  <td>≤ 500 s</td>
+                  <td class="got">212 s<span class="met"><span class="l-en">met</span><span class="l-fr">respecté</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="spec-note"><span class="l-en">Simulated in MATLAB for a setpoint step to 4.3 cm.</span><span class="l-fr">Simulé sous MATLAB pour un échelon de consigne de 4,3 cm.</span></p>
+          </div>
+        </div>
+
+        <h4 class="parts-h"><span class="l-en">What I worked on</span><span class="l-fr">Ce sur quoi j'ai travaillé</span></h4>
+        <div class="parts">
+          <div class="part">
+            <h4><span class="l-en">Signal conditioning</span><span class="l-fr">Conditionnement des signaux</span></h4>
+            <p class="l-en">We studied the board that adapts the bench's ±10 V signals to the 0–3 V range of the ESP32: adjustable gain, a first-order low-pass filter at 995 Hz, an offset stage and a Schottky-diode clamp that protects the ADC, plus the way back through the DAC. We then calibrated the ESP32's ADC against an oscilloscope, with a linear fit of R² = 0.999.</p>
+            <p class="l-fr">Nous avons étudié la carte qui adapte les signaux ±10 V du banc à la plage 0–3 V de l'ESP32 : gain réglable, filtre passe-bas du premier ordre à 995 Hz, étage d'offset et écrêteur à diodes Schottky qui protège le CAN, ainsi que le chemin retour par le CNA. Nous avons ensuite étalonné le CAN de l'ESP32 à l'oscilloscope, avec un ajustement linéaire de R² = 0,999.</p>
+          </div>
+          <div class="part">
+            <h4><span class="l-en">Controller design</span><span class="l-fr">Conception du correcteur</span></h4>
+            <p class="l-en">We modelled the two tanks with Torricelli's law, linearised the model around a level of 4.3 cm and compared three PID designs: pole placement, MATLAB's pidtune and the tuning of our reference article. In a second exercise, we implemented a PID as discrete code with a zero-order hold in Simulink, and its response matched the continuous design.</p>
+            <p class="l-fr">Nous avons modélisé les deux réservoirs avec la loi de Torricelli, linéarisé le modèle autour d'un niveau de 4,3 cm et comparé trois réglages de PID : placement de pôles, pidtune de MATLAB et le réglage de notre article de référence. Dans un second exercice, nous avons implanté un PID sous forme de code discret avec bloqueur d'ordre zéro dans Simulink, et sa réponse correspond à celle du réglage continu.</p>
+          </div>
+          <div class="part">
+            <h4><span class="l-en">Back end in Node-RED</span><span class="l-fr">Back-end sous Node-RED</span></h4>
+            <p class="l-en">We built the server in Node-RED with a MySQL database: a REST API where the ESP32 authenticates with a key, passwords hashed with bcrypt, measurements encrypted with AES, separate access for administrators and users, audit logs, and setpoint commands that travel from the dashboard to the ESP32.</p>
+            <p class="l-fr">Nous avons construit le serveur sous Node-RED avec une base MySQL : une API REST où l'ESP32 s'authentifie par clé, des mots de passe hachés avec bcrypt, des mesures chiffrées en AES, des accès distincts pour administrateurs et utilisateurs, un journal d'audit et des commandes de consigne qui vont du tableau de bord jusqu'à l'ESP32.</p>
+          </div>
+        </div>
+
+        <ol class="flow" aria-label="System architecture / Architecture du système">
+          <li><div class="box"><b><span class="l-en">Two-tank bench</span><span class="l-fr">Banc à réservoirs</span></b><span>Amira DTS200, ±10 V</span></div></li>
+          <li><div class="box"><b><span class="l-en">Conditioning board</span><span class="l-fr">Carte de conditionnement</span></b><span>±10 V ↔ 0–3 V</span></div></li>
+          <li><div class="box"><b>ESP32</b><span><span class="l-en">measures the level and runs the PID</span><span class="l-fr">mesure le niveau et exécute le PID</span></span></div></li>
+          <li><div class="box"><b><span class="l-en">Node-RED server</span><span class="l-fr">Serveur Node-RED</span></b><span><span class="l-en">REST API, MySQL, logs</span><span class="l-fr">API REST, MySQL, journaux</span></span></div></li>
+          <li><div class="box"><b><span class="l-en">Web dashboard</span><span class="l-fr">Tableau de bord web</span></b><span><span class="l-en">monitoring and setpoints</span><span class="l-fr">supervision et consignes</span></span></div></li>
+        </ol>
+        <p class="flow-cap"><span class="l-en">How the system fits together: measurements go up the chain, setpoints come back down.</span><span class="l-fr">Organisation du système : les mesures remontent la chaîne, les consignes la redescendent.</span></p>
+
+        <div class="shots">
+          <figure class="figure">
+            <img src="img-dashboard-admin.webp" width="920" height="514" alt="Dashboard of the tank system, administrator view, with links to current measurements, history, system logs, user registration and command history">
+            <figcaption><span class="l-en">Dashboard, administrator view: monitoring, logs, users and command history (interface in Portuguese).</span><span class="l-fr">Tableau de bord, vue administrateur : supervision, journaux, utilisateurs et historique des commandes (interface en portugais).</span></figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="img-dashboard-setpoint.webp" width="596" height="497" alt="Page to send a new setpoint, with the latest measurements of the three tanks in JSON">
+            <figcaption><span class="l-en">Sending a new setpoint and reading the latest measurements.</span><span class="l-fr">Envoi d'une nouvelle consigne et lecture des dernières mesures.</span></figcaption>
+          </figure>
+        </div>
+
+        <p class="status"><span class="l-en">The controllers were validated in MATLAB and Simulink, then tested on the real bench. The web system was tested end to end with a Python script that emulates the ESP32.</span><span class="l-fr">Les correcteurs ont été validés sous MATLAB et Simulink, puis testés sur le vrai banc. Le système web a été testé de bout en bout avec un script Python qui émule l'ESP32.</span></p>
+        <p class="tools"><b><span class="l-en">Tools:</span><span class="l-fr">Outils :</span></b> MATLAB, Simulink, Control System Designer, ESP32, Node-RED, MySQL, Python, oscilloscope</p>
+        <p class="tools"><a href="https://github.com/fkumagae/Projeto-Integrador-Tanques" target="_blank" rel="noopener"><span class="l-en">Team repository (web system)</span><span class="l-fr">Dépôt de l'équipe (système web)</span></a></p>
+        </article>
+
+        <!-- Slide 2: Ball and beam (LCON II, UNESP, 2026) -->
+        <article class="case slide" id="bb" role="tabpanel" aria-labelledby="tab-bb" hidden>
+          <h3><span class="l-en">Ball and beam: from cascade lead compensators to state feedback</span><span class="l-fr">Bille sur rail : des correcteurs à avance de phase en cascade au retour d'état</span></h3>
+          <p class="meta"><span class="l-en">Lab experiment, Control Laboratory II, UNESP, 2026</span><span class="l-fr">Travaux pratiques, Laboratoire de commande II, UNESP, 2026</span></p>
+
+          <!-- Video files: barra-bola-bancada.mp4 and barra-bola-simulacao.mp4, in the same folder as index.html -->
+          <div class="media-2">
+            <figure class="figure">
+              <video controls playsinline muted preload="metadata" width="832" height="464" poster="img-poster-barra-bola-bancada.webp">
+                <source src="barra-bola-bancada.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="l-en">The real ball and beam in the lab, controlled by state feedback.</span><span class="l-fr">Le vrai système bille sur rail au laboratoire, commandé par retour d'état.</span></figcaption>
+            </figure>
+            <figure class="figure">
+              <video controls playsinline muted preload="metadata" width="1280" height="720" poster="img-poster-barra-bola-simulacao.webp">
+                <source src="barra-bola-simulacao.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="l-en">The Simulink simulation: 3D animation of the model and tracking of a sine reference.</span><span class="l-fr">La simulation Simulink : animation 3D du modèle et suivi d'une consigne sinusoïdale.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="problem">
+            <div>
+              <p class="l-en">A DC motor tilts a beam to roll a ball to a desired position x*. We built the model from the dynamics of the rolling ball, the geometry of the lever arm and the electrical and mechanical equations of the motor, and wrote it in state space with five states: ball position and speed, armature current, motor angle and motor speed.</p>
+              <p class="l-fr">Un moteur à courant continu incline un rail pour amener une bille à la position souhaitée x*. Nous avons construit le modèle à partir de la dynamique de la bille qui roule, de la géométrie du bras de levier et des équations électriques et mécaniques du moteur, puis nous l'avons écrit en représentation d'état avec cinq états : position et vitesse de la bille, courant d'induit, angle et vitesse du moteur.</p>
+              <p class="l-en">The model is output controllable, but the open loop is unstable, with three poles at the origin. We controlled it with two loops in cascade, each with a phase-lead compensator designed in the frequency domain, and kept the outer loop a decade slower than the inner one so that the two stay decoupled.</p>
+              <p class="l-fr">Le modèle est commandable en sortie, mais la boucle ouverte est instable, avec trois pôles à l'origine. Nous l'avons commandé avec deux boucles en cascade, chacune avec un correcteur à avance de phase réglé dans le domaine fréquentiel, la boucle externe étant une décade plus lente que la boucle interne pour que les deux restent découplées.</p>
+              <p class="l-en">We validated the design in Simulink, with a 3D animation of the system, by tracking sine, square and sawtooth references, and studied the effect of the actuator saturations.</p>
+              <p class="l-en">On the real bench in the lab, we then controlled the ball with state feedback designed on the state-space model.</p>
+              <p class="l-fr">Nous avons validé la conception sous Simulink, avec une animation 3D du système, en suivant des consignes sinusoïdales, carrées et en dents de scie, et étudié l'effet des saturations de l'actionneur.</p>
+              <p class="l-fr">Sur le vrai banc, au laboratoire, nous avons ensuite commandé la bille par un retour d'état conçu à partir de la représentation d'état.</p>
+            </div>
+            <div>
+              <table class="spec">
+                <caption><span class="l-en">Cascade design, specification</span><span class="l-fr">Réglage en cascade, cahier des charges</span></caption>
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="l-en">Loop</span><span class="l-fr">Boucle</span></th>
+                    <th scope="col"><span class="l-en">Phase margin</span><span class="l-fr">Marge de phase</span></th>
+                    <th scope="col"><span class="l-en">Crossover</span><span class="l-fr">Pulsation de coupure</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><span class="l-en">Inner, motor angle θ</span><span class="l-fr">Interne, angle moteur θ</span></th>
+                    <td>75° – 80°</td>
+                    <td><span class="l-en">about 60 rad/s</span><span class="l-fr">environ 60 rad/s</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="l-en">Outer, ball position x</span><span class="l-fr">Externe, position x de la bille</span></th>
+                    <td>85° – 90°</td>
+                    <td><span class="l-en">a decade lower</span><span class="l-fr">une décade plus bas</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="spec-note"><span class="l-en">Both loops use a phase-lead compensator.</span><span class="l-fr">Les deux boucles utilisent un correcteur à avance de phase.</span></p>
+            </div>
+          </div>
+
+          <div class="diagram" role="img" aria-label="Cascade control: the outer controller Gc1 turns the position error into an angle setpoint θ*, the inner controller Gc2 turns the angle error into the motor voltage Va, which drives θ(s)/Va(s) and then x(s)/θ(s); θ and x are fed back to the inner and outer loops.">
+            <svg viewBox="0 0 700 170" aria-hidden="true" focusable="false">
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker></defs>
+              <g fill="none" stroke="currentColor" stroke-width="1.6">
+                <line x1="10" y1="60" x2="52" y2="60" marker-end="url(#arr)"/>
+                <circle cx="64" cy="60" r="12"/>
+                <line x1="76" y1="60" x2="104" y2="60" marker-end="url(#arr)"/>
+                <rect x="106" y="40" width="70" height="40" rx="3"/>
+                <line x1="176" y1="60" x2="232" y2="60" marker-end="url(#arr)"/>
+                <circle cx="244" cy="60" r="12"/>
+                <line x1="256" y1="60" x2="284" y2="60" marker-end="url(#arr)"/>
+                <rect x="286" y="40" width="70" height="40" rx="3"/>
+                <line x1="356" y1="60" x2="404" y2="60" marker-end="url(#arr)"/>
+                <rect class="plant" x="406" y="34" width="96" height="52" rx="3"/>
+                <line x1="502" y1="60" x2="552" y2="60" marker-end="url(#arr)"/>
+                <rect class="plant" x="554" y="34" width="96" height="52" rx="3"/>
+                <line x1="650" y1="60" x2="694" y2="60" marker-end="url(#arr)"/>
+                <polyline points="528,60 528,112 244,112 244,74" marker-end="url(#arr)"/>
+                <polyline points="672,60 672,150 64,150 64,74" marker-end="url(#arr)"/>
+              </g>
+              <g fill="currentColor" font-family="inherit" font-size="15" text-anchor="middle">
+                <text x="22" y="50">x*</text>
+                <text x="141" y="65" font-weight="700">G<tspan font-size="11" dy="4">c1</tspan></text>
+                <text x="206" y="50">θ*</text>
+                <text x="321" y="65" font-weight="700">G<tspan font-size="11" dy="4">c2</tspan></text>
+                <text x="380" y="50">V<tspan font-size="11" dy="4">a</tspan></text>
+                <text x="454" y="65">θ(s)/V<tspan font-size="11" dy="4">a</tspan><tspan dy="-4">(s)</tspan></text>
+                <text x="526" y="50">θ</text>
+                <text x="602" y="65">x(s)/θ(s)</text>
+                <text x="684" y="50">x</text>
+                <text x="232" y="96" font-size="13">−</text>
+                <text x="52" y="96" font-size="13">−</text>
+                <text x="48" y="46" font-size="13">+</text>
+                <text x="228" y="46" font-size="13">+</text>
+              </g>
+            </svg>
+          </div>
+          <p class="flow-cap"><span class="l-en">Cascade structure: the outer loop gives the angle setpoint θ*, the inner loop drives the motor to reach it.</span><span class="l-fr">Structure en cascade : la boucle externe fournit la consigne d'angle θ*, la boucle interne pilote le moteur pour l'atteindre.</span></p>
+
+          <p class="tools"><b><span class="l-en">Tools:</span><span class="l-fr">Outils :</span></b> MATLAB, Simulink, <span class="l-en">state-space modelling, Bode design of lead compensators, state feedback</span><span class="l-fr">représentation d'état, réglage de correcteurs à avance de phase dans le plan de Bode, retour d'état</span></p>
+        </article>
+
+        <!-- Slide 3: Inverted pendulum (LCON II, UNESP, 2026) -->
+        <!-- TODO: complete with the details of the experiment (type of pendulum, method, results, figure) -->
+        <article class="case slide" id="ip" role="tabpanel" aria-labelledby="tab-ip" hidden>
+          <h3><span class="l-en">Inverted pendulum: state-feedback control</span><span class="l-fr">Pendule inversé : commande par retour d'état</span></h3>
+          <p class="meta"><span class="l-en">Lab experiment, Control Laboratory II, UNESP, 2026</span><span class="l-fr">Travaux pratiques, Laboratoire de commande II, UNESP, 2026</span></p>
+          <p class="l-en">An inverted pendulum is naturally unstable: left alone, it falls. We modelled it in state space and designed a state-feedback controller that keeps it upright, the second state-space experiment of the course after the ball and beam.</p>
+          <p class="l-fr">Un pendule inversé est naturellement instable : laissé à lui-même, il tombe. Nous l'avons modélisé en représentation d'état et conçu une commande par retour d'état qui le maintient en position verticale, la seconde expérience en représentation d'état du cours après la bille sur rail.</p>
+          <p class="tools"><b><span class="l-en">Tools:</span><span class="l-fr">Outils :</span></b> MATLAB, Simulink, <span class="l-en">state-space modelling, state feedback</span><span class="l-fr">représentation d'état, retour d'état</span></p>
+        </article>
+
+        <div class="car-foot">
+          <button type="button" class="car-prev car-wide"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="car-label"></span></button>
+          <button type="button" class="car-next car-wide"><span class="car-label"></span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===================== CAREER ===================== -->
-  <section class="sec" id="career">
-    <div class="wrap">
-      <h2><span class="l-en">Career</span><span class="l-fr">Carrière</span></h2>
-      <div class="body">
-        <div>
-          <p class="l-en">My CV and career plans will be published here soon. In the meantime, my LinkedIn profile has the latest information.</p>
-          <p class="l-fr">Mon CV et mon projet professionnel seront bientôt publiés ici. En attendant, mon profil LinkedIn contient les informations les plus récentes.</p>
-          <p><a href="https://www.linkedin.com/in/guilherme-yuiti" target="_blank" rel="noopener">linkedin.com/in/guilherme-yuiti</a></p>
-          <!-- TODO: put the CV PDFs in assets/cv/ and link them here -->
+    <!-- ===================== EDUCATION ===================== -->
+    <section class="sec" id="education">
+      <h2><span class="l-en">Education</span><span class="l-fr">Formation</span></h2>
+
+      <div class="degree">
+        <div class="degree-head">
+          <h3><span class="l-en">Double degree</span><span class="l-fr">Double diplôme</span></h3>
+          <span><span class="l-en">BRAFITEC program, with a scholarship</span><span class="l-fr">Programme BRAFITEC, avec une bourse</span></span>
+        </div>
+        <div class="schools">
+          <div class="school">
+            <div class="logo-slot"><img src="img-logo-unesp.webp" width="449" height="144" alt="UNESP"></div>
+            <h4><span class="l-en">São Paulo State University (UNESP)</span><span class="l-fr">Université d'État de São Paulo (UNESP)</span></h4>
+            <p class="where"><span class="l-en">Institute of Science and Technology, Sorocaba, Brazil</span><span class="l-fr">Institut des sciences et technologies, Sorocaba, Brésil</span></p>
+            <p class="prog"><span class="l-en">Control and Automation Engineering</span><span class="l-fr">Ingénierie de contrôle et d'automatisation</span></p>
+            <p class="when"><span class="l-en">2023 – 2028 (expected)</span><span class="l-fr">2023 – 2028 (prévu)</span></p>
+          </div>
+          <div class="link-col" aria-hidden="true"><span><span class="l-en">about 9,000 km</span><span class="l-fr">environ 9 000 km</span></span></div>
+          <div class="school">
+            <div class="logo-slot"><img src="img-logo-n7.webp" width="397" height="144" alt="Toulouse INP N7 (ENSEEIHT)"></div>
+            <h4>ENSEEIHT, Toulouse INP</h4>
+            <p class="where"><span class="l-en">Electronics, Electrical Energy and Automatic Control department (3EA), Toulouse, France</span><span class="l-fr">Département Électronique, Énergie électrique et Automatique (3EA), Toulouse, France</span></p>
+            <p class="prog"><span class="l-en">Electrical Engineering</span><span class="l-fr">Génie électrique</span></p>
+            <p class="when"><span class="l-en">2026 – present</span><span class="l-fr">2026 – aujourd'hui</span></p>
+          </div>
+        </div>
+        <div class="degree-foot">
+          <p class="l-en">At ENSEEIHT, I follow the Energy track in the autumn of 2026, then a specialisation in control. Courses include automatic control labs, sampled-data control, parametric identification, electrical machines and power converters, all taught in French.</p>
+          <p class="l-fr">À l'ENSEEIHT, je suis le parcours Énergie à l'automne 2026, puis une spécialisation en automatique. Parmi les cours : TP d'automatique, systèmes linéaires échantillonnés, identification paramétrique, machines électriques et convertisseurs de puissance, tous en français.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===================== PITCH ===================== -->
-  <section class="sec" id="pitch">
-    <div class="wrap">
-      <h2>Pitch</h2>
-      <div class="body">
-        <p class="l-en">A short video in which I introduce myself.</p>
-        <p class="l-fr">Une courte vidéo dans laquelle je me présente.</p>
-        <div class="video">
-          <span class="l-en">The video will be published here soon.</span>
-          <span class="l-fr">La vidéo sera publiée ici prochainement.</span>
-        </div>
-        <!-- TODO: replace the box above with the video (YouTube embed or a .mp4 file) -->
-      </div>
-    </div>
-  </section>
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section class="sec" id="experience">
+      <h2><span class="l-en">Experience</span><span class="l-fr">Expérience</span></h2>
+      <ol class="timeline" reversed>
+        <li>
+          <p class="date"><span class="l-en">May 2024 – June 2026</span><span class="l-fr">Mai 2024 – juin 2026</span></p>
+          <h3><span class="l-en">Fellow, PET-ECA</span><span class="l-fr">Boursier, PET-ECA</span></h3>
+          <p class="org"><span class="l-en">Tutorial Education Program, Control and Automation Engineering, UNESP Sorocaba, 20 hours a week</span><span class="l-fr">Programme d'éducation tutorielle, ingénierie de contrôle et d'automatisation, UNESP Sorocaba, 20 heures par semaine</span></p>
+          <p class="l-en">PET is a program of the Brazilian Ministry of Education in which a small group of students runs teaching, research and outreach projects with a tutor professor.</p>
+          <p class="l-fr">Le PET est un programme du ministère brésilien de l'Éducation dans lequel un petit groupe d'étudiants mène des projets d'enseignement, de recherche et d'extension avec un professeur tuteur.</p>
+          <ul class="l-en">
+            <li>My main area was the academic performance of first-year students, with a statistical analysis of pass rates in first-semester courses, together with the Academic Mentoring Program.</li>
+            <li>Organised student events, including the campus June and folklore festivals.</li>
+            <li>Took part in developing prototypes of assistive toys for autistic children, and in outreach activities that promote UNESP.</li>
+          </ul>
+          <ul class="l-fr">
+            <li>Mon axe principal était la réussite des étudiants de première année, avec une analyse statistique des taux de réussite dans les matières du premier semestre, en lien avec le Programme de mentorat académique.</li>
+            <li>Organisation d'événements étudiants, dont les fêtes de juin et la fête folklorique du campus.</li>
+            <li>Participation au développement de prototypes de jouets d'assistance pour des enfants autistes et à des actions de diffusion qui font connaître l'UNESP.</li>
+          </ul>
+        </li>
+        <li>
+          <p class="date">2024 – 2025</p>
+          <h3><span class="l-en">Volunteer, Ao Vivo em Cores academic league</span><span class="l-fr">Bénévole, ligue académique Ao Vivo em Cores</span></h3>
+          <p class="org">Sorocaba, <span class="l-en">Brazil</span><span class="l-fr">Brésil</span></p>
+          <p class="l-en">A league that revitalises public schools and children's spaces in Sorocaba with art. I coordinated partnerships with companies and NGOs, then helped organise educational workshops for local children.</p>
+          <p class="l-fr">Une ligue qui redonne vie aux écoles publiques et aux espaces pour enfants de Sorocaba grâce à l'art. J'ai coordonné des partenariats avec des entreprises et des ONG, puis aidé à organiser des ateliers éducatifs pour les enfants du quartier.</p>
+        </li>
+        <li>
+          <p class="date">2023 – 2024</p>
+          <h3><span class="l-en">Business development associate, Dinâmica Engenharia Júnior</span><span class="l-fr">Chargé de développement commercial, Dinâmica Engenharia Júnior</span></h3>
+          <p class="org"><span class="l-en">Junior enterprise</span><span class="l-fr">Junior-Entreprise</span></p>
+          <p class="l-en">Prospecting and negotiating with companies, building relationships with them and spotting opportunities for partnerships and projects.</p>
+          <p class="l-fr">Prospection et négociation avec des entreprises, construction de relations avec elles et repérage d'opportunités de partenariats et de projets.</p>
+        </li>
+      </ol>
 
-  <!-- ===================== CONTACT ===================== -->
-  <section class="sec" id="contact">
-    <div class="wrap">
-      <h2>Contact</h2>
-      <div class="body">
-        <p class="l-en">For a question about my work or an opportunity, write to me on LinkedIn.</p>
-        <p class="l-fr">Pour une question sur mon travail ou une opportunité, écrivez-moi sur LinkedIn.</p>
-        <ul class="contact-list">
-          <li><a href="https://www.linkedin.com/in/guilherme-yuiti" target="_blank" rel="noopener">linkedin.com/in/guilherme-yuiti</a></li>
-          <!-- TODO: add your e-mail, e.g. <li><a href="mailto:you@example.com">you@example.com</a></li> -->
+      <div class="subsec">
+        <h3><span class="l-en">Publications and presentations</span><span class="l-fr">Publications et communications</span></h3>
+        <p class="note l-en">From my work in PET-ECA. Titles are in Portuguese.</p>
+        <p class="note l-fr">Issues de mon travail au PET-ECA. Les titres sont en portugais.</p>
+        <ul class="pubs">
+          <li>
+            <span class="kind"><span class="l-en">2024, presentation</span><span class="l-fr">2024, communication</span></span>
+            <span><cite>Análise estatística do aproveitamento nas disciplinas do primeiro semestre do curso de Engenharia de Controle e Automação na UNESP Sorocaba</cite>
+            <small><span class="l-en">First author. A statistical analysis of pass rates in first-semester courses.</span><span class="l-fr">Premier auteur. Analyse statistique des taux de réussite dans les matières du premier semestre.</span></small></span>
+          </li>
+          <li>
+            <span class="kind"><span class="l-en">2024, book chapter</span><span class="l-fr">2024, chapitre d'ouvrage</span></span>
+            <span><cite>PET-ECA: o papel do Programa de Educação Tutorial do curso de Engenharia de Controle e Automação da UNESP na formação de cidadãos como agentes de mudança</cite>
+            <small><span class="l-en">Co-author. In: O papel do Programa de Educação Tutorial na formação de cidadãos como agentes de mudança, Editora Universitária da UFRPE, Recife.</span><span class="l-fr">Co-auteur. Dans : O papel do Programa de Educação Tutorial na formação de cidadãos como agentes de mudança, Editora Universitária da UFRPE, Recife.</span></small></span>
+          </li>
+          <li>
+            <span class="kind"><span class="l-en">2024, presentation</span><span class="l-fr">2024, communication</span></span>
+            <span><cite>Grupo de estudo de inglês do PET-ECA: uma iniciativa para o aprimoramento linguístico na formação de engenheiros</cite>
+            <small><span class="l-en">Co-author. An English study group for engineering students.</span><span class="l-fr">Co-auteur. Un groupe d'étude de l'anglais pour les étudiants ingénieurs.</span></small></span>
+          </li>
+          <li>
+            <span class="kind"><span class="l-en">2024, expanded abstract</span><span class="l-fr">2024, résumé étendu</span></span>
+            <span><cite>Ações do grupo PET do curso de Engenharia de Controle e Automação da UNESP pela Consciência Negra no ICTS</cite>
+            <small><span class="l-en">Co-author. Universidade Federal Rural de Pernambuco, Recife.</span><span class="l-fr">Co-auteur. Universidade Federal Rural de Pernambuco, Recife.</span></small></span>
+          </li>
         </ul>
+        <p style="margin-top:16px"><a href="http://lattes.cnpq.br/8887904717458604" target="_blank" rel="noopener"><span class="l-en">Full academic CV (Lattes, in Portuguese)</span><span class="l-fr">CV académique complet (Lattes, en portugais)</span></a></p>
       </div>
-    </div>
-  </section>
+    </section>
 
-</main>
+    <!-- ===================== TEACHING ===================== -->
+    <section class="sec" id="teaching">
+      <h2><span class="l-en">Teaching and mentoring</span><span class="l-fr">Enseignement et mentorat</span></h2>
+      <p class="intro l-en">Since 2024 I have supported more than a hundred students at UNESP, as a teaching assistant and as a mentor. It taught me to explain technical content clearly and to follow other people's progress.</p>
+      <p class="intro l-fr">Depuis 2024, j'ai accompagné plus d'une centaine d'étudiants à l'UNESP, comme moniteur et comme mentor. Cela m'a appris à expliquer clairement un contenu technique et à suivre la progression des autres.</p>
+      <!-- TODO: confirm whether the first two roles are still ongoing, and change "Since" to a date range if they ended -->
+      <ol class="timeline" reversed>
+        <li>
+          <p class="date"><span class="l-en">Since September 2025</span><span class="l-fr">Depuis septembre 2025</span></p>
+          <h3><span class="l-en">Pedagogical tutor</span><span class="l-fr">Tuteur pédagogique</span></h3>
+          <p class="org"><span class="l-en">Pedagogical support program, UNESP Sorocaba</span><span class="l-fr">Programme de suivi pédagogique, UNESP Sorocaba</span></p>
+          <p class="l-en">One-to-one support for an undergraduate student with specific educational needs: finding the difficulties in each course, organising study time, setting learning goals and following them week by week.</p>
+          <p class="l-fr">Accompagnement individuel d'un étudiant de premier cycle ayant des besoins éducatifs particuliers : repérer les difficultés dans chaque matière, organiser le travail, fixer des objectifs d'apprentissage et les suivre semaine après semaine.</p>
+        </li>
+        <li>
+          <p class="date"><span class="l-en">Since July 2024</span><span class="l-fr">Depuis juillet 2024</span></p>
+          <h3><span class="l-en">Academic mentor</span><span class="l-fr">Mentor académique</span></h3>
+          <p class="org"><span class="l-en">Academic Mentoring Program (PMA), UNESP</span><span class="l-fr">Programme de mentorat académique (PMA), UNESP</span></p>
+          <p class="l-en">Mentoring of 33 first-year students, in foundational courses and in study habits, communication and leadership.</p>
+          <p class="l-fr">Mentorat de 33 étudiants de première année, dans les matières fondamentales ainsi que pour les méthodes de travail, la communication et le leadership.</p>
+        </li>
+        <li>
+          <p class="date"><span class="l-en">1st semester 2025</span><span class="l-fr">1<sup>er</sup> semestre 2025</span></p>
+          <h3><span class="l-en">Teaching assistant, Introduction to Computer Science</span><span class="l-fr">Moniteur, Introduction à l'informatique</span></h3>
+          <p class="org"><span class="l-en">UNESP Sorocaba, 40 students</span><span class="l-fr">UNESP Sorocaba, 40 étudiants</span></p>
+        </li>
+        <li>
+          <p class="date"><span class="l-en">2nd semester 2024</span><span class="l-fr">2<sup>e</sup> semestre 2024</span></p>
+          <h3><span class="l-en">Teaching assistant, Linear Algebra</span><span class="l-fr">Moniteur, Algèbre linéaire</span></h3>
+          <p class="org"><span class="l-en">UNESP Sorocaba, 36 students</span><span class="l-fr">UNESP Sorocaba, 36 étudiants</span></p>
+        </li>
+      </ol>
+    </section>
 
-<footer>
-  <div class="wrap">
+    <!-- ===================== SKILLS ===================== -->
+    <section class="sec" id="skills">
+      <h2><span class="l-en">Skills</span><span class="l-fr">Compétences</span></h2>
+      <dl class="skills">
+        <div>
+          <dt><span class="l-en">Control and modelling</span><span class="l-fr">Automatique et modélisation</span></dt>
+          <dd><span class="l-en">MATLAB, Simulink, Control System Designer, PID design by pole placement, parametric identification</span><span class="l-fr">MATLAB, Simulink, Control System Designer, réglage de PID par placement de pôles, identification paramétrique</span></dd>
+        </div>
+        <div>
+          <dt><span class="l-en">Programming</span><span class="l-fr">Programmation</span></dt>
+          <dd>C, C++, Python, Java, Ladder (PLC)</dd>
+        </div>
+        <div>
+          <dt><span class="l-en">Embedded systems and electronics</span><span class="l-fr">Embarqué et électronique</span></dt>
+          <dd><span class="l-en">ESP32, Arduino, NIOS II, Proteus, EasyEDA, circuit assembly, oscilloscope</span><span class="l-fr">ESP32, Arduino, NIOS II, Proteus, EasyEDA, montage de circuits, oscilloscope</span></dd>
+        </div>
+        <div>
+          <dt><span class="l-en">Supervision and web</span><span class="l-fr">Supervision et web</span></dt>
+          <dd><span class="l-en">Elipse E3 (SCADA), Node-RED, MySQL, REST APIs</span><span class="l-fr">Elipse E3 (SCADA), Node-RED, MySQL, API REST</span></dd>
+        </div>
+        <div>
+          <dt><span class="l-en">CAD and simulation</span><span class="l-fr">CAO et simulation</span></dt>
+          <dd>NX CAD, AutoCAD, ADAMS View, ImageJ</dd>
+        </div>
+        <div>
+          <dt><span class="l-en">Languages</span><span class="l-fr">Langues</span></dt>
+          <dd><span class="l-en">Portuguese (native), English (B2), French (B2)</span><span class="l-fr">Portugais (langue maternelle), anglais (B2), français (B2)</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ===================== MOBILITY ===================== -->
+    <section class="sec" id="mobility">
+      <h2><span class="l-en">International mobility</span><span class="l-fr">Mobilité internationale</span></h2>
+      <p class="l-en">In 2026 I moved from Sorocaba to Toulouse for a double degree at ENSEEIHT, with a scholarship from BRAFITEC, the exchange program between Brazilian and French engineering schools. I take all my courses in French, and I write my lab reports in French too.</p>
+      <p class="l-fr">En 2026, j'ai quitté Sorocaba pour Toulouse afin de préparer un double diplôme à l'ENSEEIHT, avec une bourse BRAFITEC, le programme d'échange entre écoles d'ingénieurs brésiliennes et françaises. Je suis tous mes cours en français, et je rédige aussi mes comptes rendus de TP en français.</p>
+      <p class="l-en">After the Energy track in the autumn of 2026, I will specialise in control, the field I came here to study in depth.</p>
+      <p class="l-fr">Après le parcours Énergie à l'automne 2026, je me spécialiserai en automatique, le domaine que je suis venu approfondir.</p>
+    </section>
+
+    <!-- ===================== CAREER ===================== -->
+    <section class="sec" id="career">
+      <h2><span class="l-en">Career</span><span class="l-fr">Carrière</span></h2>
+      <p class="l-en">I'm looking for an internship in control systems, in a company or in a research laboratory: modelling, controller design and implementation on embedded or industrial hardware.</p>
+      <p class="l-fr">Je recherche un stage en automatique, en entreprise ou en laboratoire de recherche : modélisation, conception de correcteurs et implantation sur du matériel embarqué ou industriel.</p>
+      <!-- TODO: put the CV PDFs in the repository (for example cv/CV_Guilherme_EN.pdf) and link them here -->
+      <ul class="contact-list">
+        <li><a href="https://www.linkedin.com/in/guilherme-yuiti" target="_blank" rel="noopener"><span class="l-en">LinkedIn profile</span><span class="l-fr">Profil LinkedIn</span></a></li>
+        <li><a href="http://lattes.cnpq.br/8887904717458604" target="_blank" rel="noopener"><span class="l-en">Academic CV (Lattes)</span><span class="l-fr">CV académique (Lattes)</span></a></li>
+      </ul>
+    </section>
+
+    <!-- ===================== PITCH ===================== -->
+    <section class="sec" id="pitch">
+      <h2>Pitch</h2>
+      <p class="l-en">A short video in which I introduce myself.</p>
+      <p class="l-fr">Une courte vidéo dans laquelle je me présente.</p>
+      <div class="video" style="margin-top:20px">
+        <span class="l-en">The video will be published here soon.</span>
+        <span class="l-fr">La vidéo sera publiée ici prochainement.</span>
+      </div>
+      <!-- TODO: replace the box above with the video (YouTube embed or an .mp4 file) -->
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="sec" id="contact">
+      <h2>Contact</h2>
+      <p class="l-en">For an internship offer or a question about my work, write to me.</p>
+      <p class="l-fr">Pour une offre de stage ou une question sur mon travail, écrivez-moi.</p>
+      <p class="big-mail" style="margin-top:18px"><a href="mailto:guilherme.yuiti@unesp.br">guilherme.yuiti@unesp.br</a></p>
+      <ul class="contact-list">
+        <li><a href="https://www.linkedin.com/in/guilherme-yuiti" target="_blank" rel="noopener">linkedin.com/in/guilherme-yuiti</a></li>
+      </ul>
+    </section>
+
+  </main>
+  <footer>
     <span>© 2026 Guilherme Yuiti de Queiroz Barbosa</span>
-    <a href="#top"><span class="l-en">Back to top</span><span class="l-fr">Retour en haut</span></a>
+    <a href="#about"><span class="l-en">Back to top</span><span class="l-fr">Retour en haut</span></a>
+  </footer>
   </div>
-</footer>
+</div>
 
-<script>
-  (function () {
-    var root = document.documentElement;
-    var titles = {
-      en: "Guilherme Yuiti de Queiroz Barbosa | Engineering portfolio",
-      fr: "Guilherme Yuiti de Queiroz Barbosa | Portfolio d'ingénieur"
-    };
-    var buttons = document.querySelectorAll("[data-set-lang]");
-
-    function apply(lang) {
-      root.classList.toggle("fr", lang === "fr");
-      root.lang = lang;
-      document.title = titles[lang];
-      buttons.forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
-      });
-    }
-    apply(root.classList.contains("fr") ? "fr" : "en");
-
-    buttons.forEach(function (b) {
-      b.addEventListener("click", function () {
-        var lang = b.getAttribute("data-set-lang");
-        apply(lang);
-        try { localStorage.setItem("lang", lang); } catch (e) {}
-      });
-    });
-
-    // Mobile menu
-    var menuBtn = document.querySelector(".menu-btn");
-    var nav = document.getElementById("nav");
-    menuBtn.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", String(open));
-    });
-    nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) {
-        nav.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      }
-    });
-  })();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
