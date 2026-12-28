@@ -1,0 +1,55 @@
+<!-- Project slide "cl". It is inserted into index.html by GitHub Pages (Jekyll include). Edit the English (l-en) and French (l-fr) texts together. -->
+        <!-- Slide 4: Production line of FESTO stations (CLP course, UNESP, 2025) -->
+        <article class="case slide" id="cl" role="tabpanel" aria-labelledby="tab-cl" hidden>
+          <h3><span class="l-en">Three FESTO stations working as one production line</span><span class="l-fr">Trois stations FESTO qui fonctionnent comme une seule ligne de production</span></h3>
+          <p class="meta"><span class="l-en">Programmable logic controllers, UNESP, 2025, team of three</span><span class="l-fr">Automates programmables industriels, UNESP, 2025, équipe de trois</span></p>
+
+          <div class="scheme-row">
+            <div>
+              <p class="l-en">Our team programmed a line of three FESTO MPS stations connected by a pallet conveyor. Each station has its own Siemens S7 PLC, and the stations work in sequence by exchanging digital I/O signals with each other and with the conveyor.</p>
+              <p class="l-fr">Notre équipe a programmé une ligne de trois stations FESTO MPS reliées par un convoyeur à palettes. Chaque station a son propre automate Siemens S7, et les stations travaillent en séquence en échangeant des signaux d'entrées-sorties tout-ou-rien entre elles et avec le convoyeur.</p>
+              <p class="l-en">I programmed the first station, which distributes the parts from the magazine to the rest of the line.</p>
+              <p class="l-fr">J'ai programmé la première station, qui distribue les pièces du magasin vers le reste de la ligne.</p>
+
+              <table class="spec" style="margin-top:24px">
+                <caption><span class="l-en">What each station does</span><span class="l-fr">Rôle de chaque station</span></caption>
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="l-en">Station</span><span class="l-fr">Station</span></th>
+                    <th scope="col"><span class="l-en">Task</span><span class="l-fr">Tâche</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><span class="l-en">Distributing and testing</span><span class="l-fr">Distribution et contrôle</span></th>
+                    <td><span class="l-en">feeds the parts from the magazine, tests them and rejects the red ones</span><span class="l-fr">sort les pièces du magasin, les contrôle et rejette les rouges</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="l-en">Handling and processing</span><span class="l-fr">Manipulation et usinage</span></th>
+                    <td><span class="l-en">handles the part and runs the stamping operation</span><span class="l-fr">manipule la pièce et réalise l'opération d'estampage</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="l-en">Sorting</span><span class="l-fr">Tri</span></th>
+                    <td><span class="l-en">sorts the parts by colour: pink, black or silver</span><span class="l-fr">trie les pièces par couleur : rose, noire ou argentée</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="l-en">Conveyor</span><span class="l-fr">Convoyeur</span></th>
+                    <td><span class="l-en">carries the parts on pallets from one station to the next</span><span class="l-fr">transporte les pièces sur palettes d'une station à l'autre</span></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <p class="status"><span class="l-en">A year later, in the industrial automation and informatics course, we took one station of this line much further, up to MQTT, OPC UA and OEE: see the <a href="#ta" data-slide="ta">FESTO station</a> project.</span><span class="l-fr">Un an plus tard, dans le cours de technologies d'automatisation et informatique industrielle, nous avons poussé une station de cette ligne beaucoup plus loin, jusqu'à MQTT, OPC UA et le TRS : voir le projet <a href="#ta" data-slide="ta">Station FESTO</a>.</span></p>
+            </div>
+
+            <!-- Video file: linha-clp.mp4, in the same folder as index.html -->
+            <figure class="figure">
+              <video class="vvideo" controls playsinline muted preload="metadata" width="540" height="960" poster="img-poster-linha-clp.webp">
+                <source src="linha-clp.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="l-en">The whole line running in the lab, 2 min 39 s: the conveyor carries the pallets from station to station.</span><span class="l-fr">Toute la ligne en fonctionnement au laboratoire, 2 min 39 s : le convoyeur transporte les palettes de station en station.</span></figcaption>
+            </figure>
+          </div>
+
+          <p class="tools"><b><span class="l-en">Tools:</span><span class="l-fr">Outils :</span></b> <span class="l-en">Siemens S7 PLCs, SIMATIC STEP 7, FESTO MPS stations</span><span class="l-fr">automates Siemens S7, SIMATIC STEP 7, stations FESTO MPS</span></p>
+        </article>

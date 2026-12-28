@@ -92,6 +92,15 @@
     car.querySelectorAll(".car-next").forEach(function (b) {
       b.addEventListener("click", function () { show(cur + 1, { animate: true, scroll: b.classList.contains("car-wide") }); });
     });
+    // links to another project, e.g. <a href="#ta" data-slide="ta">
+    car.querySelectorAll("a[data-slide]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var k = slides.map(function (s) { return s.id; }).indexOf(a.getAttribute("data-slide"));
+        if (k < 0) return;
+        e.preventDefault();
+        show(k, { animate: true, back: k < cur, scroll: true });
+      });
+    });
     // swipe on touch screens
     var sx = null, sy = null;
     car.addEventListener("touchstart", function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
