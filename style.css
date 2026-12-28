@@ -297,7 +297,8 @@ figure { margin: 0; }
 /* Experience: highlight cards */
 .xp { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
 .xp-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
-.xp-card header { background: var(--head); color: #fff; padding: 16px 22px 18px; }
+.xp-card header { background: var(--head); color: #fff; padding: 16px 22px 18px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.xp-logo { flex: 0 0 auto; height: 64px; width: auto; }
 .xp-card .date { font-size: 0.875rem; opacity: .85; margin: 0 0 4px; font-variant-numeric: tabular-nums; }
 .xp-card h3 { font-size: 1.25rem; font-stretch: 110%; font-weight: 800; line-height: 1.25; }
 .xp-card .org { font-size: 0.9375rem; opacity: .85; margin: 4px 0 0; }
@@ -422,6 +423,7 @@ footer { padding: 28px 64px 40px; color: var(--muted); font-size: 0.875rem; disp
   .link-col span { writing-mode: horizontal-tb; transform: none; padding: 0 10px; }
   .pubs li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xp-logo { height: 52px; }
   .teach, .skills { grid-template-columns: minmax(0, 1fr); }
   .car-nav { align-items: stretch; }
   .car-tabs { width: 100%; }
