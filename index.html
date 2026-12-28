@@ -1,3 +1,6 @@
+---
+# Jekyll front matter: lets GitHub Pages insert the project slides from the _includes folder.
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -18,7 +21,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 
 <!--
-  FILES: index.html (text), style.css (look), script.js (language switch, menu, projects carousel),
+  FILES: index.html (text), _includes/slide-*.html (one file per project), style.css (look),
+  script.js (language switch, menu, projects carousel),
   favicon.svg, the img-*.webp images and the .mp4 videos, all in the same folder.
 
   HOW TO EDIT THIS FILE
@@ -141,6 +145,7 @@
             <button type="button" role="tab" id="tab-pi" aria-controls="pi" aria-selected="true"><small><span class="l-en">Project</span><span class="l-fr">Projet</span></small><span class="l-en">Coupled tanks</span><span class="l-fr">Réservoirs couplés</span></button>
             <button type="button" role="tab" id="tab-bb" aria-controls="bb" aria-selected="false" tabindex="-1"><small><span class="l-en">Lab experiment</span><span class="l-fr">TP</span></small><span class="l-en">Ball and beam</span><span class="l-fr">Bille sur rail</span></button>
             <button type="button" role="tab" id="tab-wp" aria-controls="wp" aria-selected="false" tabindex="-1"><small><span class="l-en">Mechanism design</span><span class="l-fr">Conception de mécanismes</span></small><span class="l-en">Windshield wiper</span><span class="l-fr">Essuie-glace</span></button>
+            <button type="button" role="tab" id="tab-fe" aria-controls="fe" aria-selected="false" tabindex="-1"><small><span class="l-en">Structural analysis</span><span class="l-fr">Calcul de structures</span></small><span class="l-en">Finite elements</span><span class="l-fr">Éléments finis</span></button>
           </div>
           <div class="car-arrows">
             <button type="button" class="car-prev" aria-label="Previous project / Projet précédent"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -149,271 +154,13 @@
           </div>
         </div>
 
-        <!-- Slide 1: Projeto Integrador (UNESP, 2025) -->
-        <article class="case slide" id="pi" role="tabpanel" aria-labelledby="tab-pi">
-        <h3><span class="l-en">Digital twin for the level control of two coupled tanks</span><span class="l-fr">Jumeau numérique pour la régulation de niveau de deux réservoirs couplés</span></h3>
-        <p class="meta"><span class="l-en">Integrator project, Control Laboratory I and Computer Systems, UNESP, 2025, team of eight</span><span class="l-fr">Projet intégrateur, Laboratoire de commande I et Systèmes informatiques, UNESP, 2025, équipe de huit</span></p>
+        {% include slide-tanques.html %}
 
-        <div class="scheme-row">
-          <figure class="figure scheme">
-          <img src="img-dts200.webp" width="778" height="417" alt="Diagram of the Amira DTS200 bench: three tanks T1, T3 and T2 side by side, pumps P1 and P2 at the ends, coupling valves between the tanks and outlet valves under each tank, with levels h1, h3 and h2">
-          <figcaption>
-            <span class="l-en">The Amira DTS200 three-tank bench. The project uses tanks T1 and T3: pump P1 fills T1, which drains into T3 through a coupling valve, and T3 empties into the reservoir. Diagram from the DTS200 documentation (labels in Portuguese).</span>
-            <span class="l-fr">Le banc à trois réservoirs Amira DTS200. Le projet utilise les réservoirs T1 et T3 : la pompe P1 remplit T1, qui se vide dans T3 par une vanne de couplage, et T3 se vide dans le bac. Schéma issu de la documentation du DTS200 (légendes en portugais).</span>
-          </figcaption>
-        </figure>
-          <!-- Video file: tanque.mp4, in the same folder as index.html -->
-          <figure class="figure">
-            <video class="vvideo" controls playsinline muted preload="metadata" width="478" height="850" poster="img-poster-tanque.webp">
-              <source src="tanque.mp4" type="video/mp4">
-            </video>
-            <figcaption><span class="l-en">A tank of the bench in closed loop: the level rises and settles at its setpoint.</span><span class="l-fr">Un réservoir du banc en boucle fermée : le niveau monte puis se stabilise à sa consigne.</span></figcaption>
-          </figure>
-        </div>
+        {% include slide-barra-bola.html %}
 
-        <div class="problem">
-          <div>
-            <p class="l-en">The goal was to hold the water level h₃ of tank 3 at its setpoint by driving the pump of tank 1. An ESP32 runs the controller, and a web system supervises the plant, stores its measurements and sends it new setpoints.</p>
-            <p class="l-fr">L'objectif était de maintenir le niveau d'eau h₃ du réservoir 3 à sa consigne en pilotant la pompe du réservoir 1. Un ESP32 exécute le correcteur, et un système web supervise le procédé, enregistre ses mesures et lui envoie de nouvelles consignes.</p>
-            <p class="l-en">We compared three PID designs on the linearised model. The one tuned by pole placement met the specification with margin.</p>
-            <p class="l-fr">Nous avons comparé trois réglages de PID sur le modèle linéarisé. Celui réglé par placement de pôles respecte le cahier des charges avec de la marge.</p>
-          </div>
-          <div>
-            <table class="spec">
-              <caption><span class="l-en">Pole-placement PID, step response</span><span class="l-fr">PID par placement de pôles, réponse indicielle</span></caption>
-              <thead>
-                <tr>
-                  <th scope="col"><span class="l-en">Criterion</span><span class="l-fr">Critère</span></th>
-                  <th scope="col"><span class="l-en">Required</span><span class="l-fr">Exigé</span></th>
-                  <th scope="col"><span class="l-en">Achieved</span><span class="l-fr">Obtenu</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row"><span class="l-en">Overshoot</span><span class="l-fr">Dépassement</span></th>
-                  <td>≤ 5 %</td>
-                  <td class="got"><span class="l-en">1.7 %</span><span class="l-fr">1,7 %</span><span class="met"><span class="l-en">met</span><span class="l-fr">respecté</span></span></td>
-                </tr>
-                <tr>
-                  <th scope="row"><span class="l-en">Settling time (2 %)</span><span class="l-fr">Temps de réponse à 2 %</span></th>
-                  <td>≤ 500 s</td>
-                  <td class="got">212 s<span class="met"><span class="l-en">met</span><span class="l-fr">respecté</span></span></td>
-                </tr>
-              </tbody>
-            </table>
-            <p class="spec-note"><span class="l-en">Simulated in MATLAB for a setpoint step to 4.3 cm.</span><span class="l-fr">Simulé sous MATLAB pour un échelon de consigne de 4,3 cm.</span></p>
-          </div>
-        </div>
+        {% include slide-limpador.html %}
 
-        <h4 class="parts-h"><span class="l-en">What I worked on</span><span class="l-fr">Ce sur quoi j'ai travaillé</span></h4>
-        <div class="parts">
-          <div class="part">
-            <h4><span class="l-en">Signal conditioning</span><span class="l-fr">Conditionnement des signaux</span></h4>
-            <p class="l-en">We studied the board that adapts the bench's ±10 V signals to the 0–3 V range of the ESP32: adjustable gain, a first-order low-pass filter at 995 Hz, an offset stage and a Schottky-diode clamp that protects the ADC, plus the way back through the DAC. We then calibrated the ESP32's ADC against an oscilloscope, with a linear fit of R² = 0.999.</p>
-            <p class="l-fr">Nous avons étudié la carte qui adapte les signaux ±10 V du banc à la plage 0–3 V de l'ESP32 : gain réglable, filtre passe-bas du premier ordre à 995 Hz, étage d'offset et écrêteur à diodes Schottky qui protège le CAN, ainsi que le chemin retour par le CNA. Nous avons ensuite étalonné le CAN de l'ESP32 à l'oscilloscope, avec un ajustement linéaire de R² = 0,999.</p>
-          </div>
-          <div class="part">
-            <h4><span class="l-en">Controller design</span><span class="l-fr">Conception du correcteur</span></h4>
-            <p class="l-en">We modelled the two tanks with Torricelli's law, linearised the model around a level of 4.3 cm and compared three PID designs: pole placement, MATLAB's pidtune and the tuning of our reference article. In a second exercise, we implemented a PID as discrete code with a zero-order hold in Simulink, and its response matched the continuous design.</p>
-            <p class="l-fr">Nous avons modélisé les deux réservoirs avec la loi de Torricelli, linéarisé le modèle autour d'un niveau de 4,3 cm et comparé trois réglages de PID : placement de pôles, pidtune de MATLAB et le réglage de notre article de référence. Dans un second exercice, nous avons implanté un PID sous forme de code discret avec bloqueur d'ordre zéro dans Simulink, et sa réponse correspond à celle du réglage continu.</p>
-          </div>
-          <div class="part">
-            <h4><span class="l-en">Back end in Node-RED</span><span class="l-fr">Back-end sous Node-RED</span></h4>
-            <p class="l-en">We built the server in Node-RED with a MySQL database: a REST API where the ESP32 authenticates with a key, passwords hashed with bcrypt, measurements encrypted with AES, separate access for administrators and users, audit logs, and setpoint commands that travel from the dashboard to the ESP32.</p>
-            <p class="l-fr">Nous avons construit le serveur sous Node-RED avec une base MySQL : une API REST où l'ESP32 s'authentifie par clé, des mots de passe hachés avec bcrypt, des mesures chiffrées en AES, des accès distincts pour administrateurs et utilisateurs, un journal d'audit et des commandes de consigne qui vont du tableau de bord jusqu'à l'ESP32.</p>
-          </div>
-        </div>
-
-        <ol class="flow" aria-label="System architecture / Architecture du système">
-          <li><div class="box"><b><span class="l-en">Two-tank bench</span><span class="l-fr">Banc à réservoirs</span></b><span>Amira DTS200, ±10 V</span></div></li>
-          <li><div class="box"><b><span class="l-en">Conditioning board</span><span class="l-fr">Carte de conditionnement</span></b><span>±10 V ↔ 0–3 V</span></div></li>
-          <li><div class="box"><b>ESP32</b><span><span class="l-en">measures the level and runs the PID</span><span class="l-fr">mesure le niveau et exécute le PID</span></span></div></li>
-          <li><div class="box"><b><span class="l-en">Node-RED server</span><span class="l-fr">Serveur Node-RED</span></b><span><span class="l-en">REST API, MySQL, logs</span><span class="l-fr">API REST, MySQL, journaux</span></span></div></li>
-          <li><div class="box"><b><span class="l-en">Web dashboard</span><span class="l-fr">Tableau de bord web</span></b><span><span class="l-en">monitoring and setpoints</span><span class="l-fr">supervision et consignes</span></span></div></li>
-        </ol>
-        <p class="flow-cap"><span class="l-en">How the system fits together: measurements go up the chain, setpoints come back down.</span><span class="l-fr">Organisation du système : les mesures remontent la chaîne, les consignes la redescendent.</span></p>
-
-        <div class="shots">
-          <figure class="figure">
-            <img src="img-dashboard-admin.webp" width="920" height="514" alt="Dashboard of the tank system, administrator view, with links to current measurements, history, system logs, user registration and command history">
-            <figcaption><span class="l-en">Dashboard, administrator view: monitoring, logs, users and command history (interface in Portuguese).</span><span class="l-fr">Tableau de bord, vue administrateur : supervision, journaux, utilisateurs et historique des commandes (interface en portugais).</span></figcaption>
-          </figure>
-          <figure class="figure">
-            <img src="img-dashboard-setpoint.webp" width="596" height="497" alt="Page to send a new setpoint, with the latest measurements of the three tanks in JSON">
-            <figcaption><span class="l-en">Sending a new setpoint and reading the latest measurements.</span><span class="l-fr">Envoi d'une nouvelle consigne et lecture des dernières mesures.</span></figcaption>
-          </figure>
-        </div>
-
-        <p class="status"><span class="l-en">The controllers were validated in MATLAB and Simulink, then tested on the real bench. The web system was tested end to end with a Python script that emulates the ESP32.</span><span class="l-fr">Les correcteurs ont été validés sous MATLAB et Simulink, puis testés sur le vrai banc. Le système web a été testé de bout en bout avec un script Python qui émule l'ESP32.</span></p>
-        <p class="tools"><b><span class="l-en">Tools:</span><span class="l-fr">Outils :</span></b> MATLAB, Simulink, Control System Designer, ESP32, Node-RED, MySQL, Python, oscilloscope</p>
-        <p class="tools"><a href="https://github.com/fkumagae/Projeto-Integrador-Tanques" target="_blank" rel="noopener"><span class="l-en">Team repository (web system)</span><span class="l-fr">Dépôt de l'équipe (système web)</span></a></p>
-        </article>
-
-        <!-- Slide 2: Ball and beam (LCON II, UNESP, 2026) -->
-        <article class="case slide" id="bb" role="tabpanel" aria-labelledby="tab-bb" hidden>
-          <h3><span class="l-en">Ball and beam: from cascade lead compensators to state feedback</span><span class="l-fr">Bille sur rail : des correcteurs à avance de phase en cascade au retour d'état</span></h3>
-          <p class="meta"><span class="l-en">Lab experiment, Control Laboratory II, UNESP, 2026</span><span class="l-fr">Travaux pratiques, Laboratoire de commande II, UNESP, 2026</span></p>
-
-          <!-- Video files: barra-bola-bancada.mp4 and barra-bola-simulacao.mp4, in the same folder as index.html -->
-          <div class="media-2">
-            <figure class="figure">
-              <video controls playsinline muted preload="metadata" width="832" height="464" poster="img-poster-barra-bola-bancada.webp">
-                <source src="barra-bola-bancada.mp4" type="video/mp4">
-              </video>
-              <figcaption><span class="l-en">The real ball and beam in the lab, controlled by state feedback.</span><span class="l-fr">Le vrai système bille sur rail au laboratoire, commandé par retour d'état.</span></figcaption>
-            </figure>
-            <figure class="figure">
-              <video controls playsinline muted preload="metadata" width="1280" height="720" poster="img-poster-barra-bola-simulacao.webp">
-                <source src="barra-bola-simulacao.mp4" type="video/mp4">
-              </video>
-              <figcaption><span class="l-en">The Simulink simulation: 3D animation of the model and tracking of a sine reference.</span><span class="l-fr">La simulation Simulink : animation 3D du modèle et suivi d'une consigne sinusoïdale.</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="problem">
-            <div>
-              <p class="l-en">A DC motor tilts a beam to roll a ball to a desired position x*. We built the model from the dynamics of the rolling ball, the geometry of the lever arm and the electrical and mechanical equations of the motor, and wrote it in state space with five states: ball position and speed, armature current, motor angle and motor speed.</p>
-              <p class="l-fr">Un moteur à courant continu incline un rail pour amener une bille à la position souhaitée x*. Nous avons construit le modèle à partir de la dynamique de la bille qui roule, de la géométrie du bras de levier et des équations électriques et mécaniques du moteur, puis nous l'avons écrit en représentation d'état avec cinq états : position et vitesse de la bille, courant d'induit, angle et vitesse du moteur.</p>
-              <p class="l-en">The model is output controllable, but the open loop is unstable, with three poles at the origin. We controlled it with two loops in cascade, each with a phase-lead compensator designed in the frequency domain, and kept the outer loop a decade slower than the inner one so that the two stay decoupled.</p>
-              <p class="l-fr">Le modèle est commandable en sortie, mais la boucle ouverte est instable, avec trois pôles à l'origine. Nous l'avons commandé avec deux boucles en cascade, chacune avec un correcteur à avance de phase réglé dans le domaine fréquentiel, la boucle externe étant une décade plus lente que la boucle interne pour que les deux restent découplées.</p>
-              <p class="l-en">We validated the design in Simulink, with a 3D animation of the system, by tracking sine, square and sawtooth references, and studied the effect of the actuator saturations.</p>
-              <p class="l-en">On the real bench in the lab, we then controlled the ball with state feedback designed on the state-space model.</p>
-              <p class="l-fr">Nous avons validé la conception sous Simulink, avec une animation 3D du système, en suivant des consignes sinusoïdales, carrées et en dents de scie, et étudié l'effet des saturations de l'actionneur.</p>
-              <p class="l-fr">Sur le vrai banc, au laboratoire, nous avons ensuite commandé la bille par un retour d'état conçu à partir de la représentation d'état.</p>
-            </div>
-            <div>
-              <table class="spec">
-                <caption><span class="l-en">Cascade design, specification</span><span class="l-fr">Réglage en cascade, cahier des charges</span></caption>
-                <thead>
-                  <tr>
-                    <th scope="col"><span class="l-en">Loop</span><span class="l-fr">Boucle</span></th>
-                    <th scope="col"><span class="l-en">Phase margin</span><span class="l-fr">Marge de phase</span></th>
-                    <th scope="col"><span class="l-en">Crossover</span><span class="l-fr">Pulsation de coupure</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row"><span class="l-en">Inner, motor angle θ</span><span class="l-fr">Interne, angle moteur θ</span></th>
-                    <td>75° – 80°</td>
-                    <td><span class="l-en">about 60 rad/s</span><span class="l-fr">environ 60 rad/s</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><span class="l-en">Outer, ball position x</span><span class="l-fr">Externe, position x de la bille</span></th>
-                    <td>85° – 90°</td>
-                    <td><span class="l-en">a decade lower</span><span class="l-fr">une décade plus bas</span></td>
-                  </tr>
-                </tbody>
-              </table>
-              <p class="spec-note"><span class="l-en">Both loops use a phase-lead compensator.</span><span class="l-fr">Les deux boucles utilisent un correcteur à avance de phase.</span></p>
-            </div>
-          </div>
-
-          <div class="diagram" role="img" aria-label="Cascade control: the outer controller Gc1 turns the position error into an angle setpoint θ*, the inner controller Gc2 turns the angle error into the motor voltage Va, which drives θ(s)/Va(s) and then x(s)/θ(s); θ and x are fed back to the inner and outer loops.">
-            <svg viewBox="0 0 700 170" aria-hidden="true" focusable="false">
-              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker></defs>
-              <g fill="none" stroke="currentColor" stroke-width="1.6">
-                <line x1="10" y1="60" x2="52" y2="60" marker-end="url(#arr)"/>
-                <circle cx="64" cy="60" r="12"/>
-                <line x1="76" y1="60" x2="104" y2="60" marker-end="url(#arr)"/>
-                <rect x="106" y="40" width="70" height="40" rx="3"/>
-                <line x1="176" y1="60" x2="232" y2="60" marker-end="url(#arr)"/>
-                <circle cx="244" cy="60" r="12"/>
-                <line x1="256" y1="60" x2="284" y2="60" marker-end="url(#arr)"/>
-                <rect x="286" y="40" width="70" height="40" rx="3"/>
-                <line x1="356" y1="60" x2="404" y2="60" marker-end="url(#arr)"/>
-                <rect class="plant" x="406" y="34" width="96" height="52" rx="3"/>
-                <line x1="502" y1="60" x2="552" y2="60" marker-end="url(#arr)"/>
-                <rect class="plant" x="554" y="34" width="96" height="52" rx="3"/>
-                <line x1="650" y1="60" x2="694" y2="60" marker-end="url(#arr)"/>
-                <polyline points="528,60 528,112 244,112 244,74" marker-end="url(#arr)"/>
-                <polyline points="672,60 672,150 64,150 64,74" marker-end="url(#arr)"/>
-              </g>
-              <g fill="currentColor" font-family="inherit" font-size="15" text-anchor="middle">
-                <text x="22" y="50">x*</text>
-                <text x="141" y="65" font-weight="700">G<tspan font-size="11" dy="4">c1</tspan></text>
-                <text x="206" y="50">θ*</text>
-                <text x="321" y="65" font-weight="700">G<tspan font-size="11" dy="4">c2</tspan></text>
-                <text x="380" y="50">V<tspan font-size="11" dy="4">a</tspan></text>
-                <text x="454" y="65">θ(s)/V<tspan font-size="11" dy="4">a</tspan><tspan dy="-4">(s)</tspan></text>
-                <text x="526" y="50">θ</text>
-                <text x="602" y="65">x(s)/θ(s)</text>
-                <text x="684" y="50">x</text>
-                <text x="232" y="96" font-size="13">−</text>
-                <text x="52" y="96" font-size="13">−</text>
-                <text x="48" y="46" font-size="13">+</text>
-                <text x="228" y="46" font-size="13">+</text>
-              </g>
-            </svg>
-          </div>
-          <p class="flow-cap"><span class="l-en">Cascade structure: the outer loop gives the angle setpoint θ*, the inner loop drives the motor to reach it.</span><span class="l-fr">Structure en cascade : la boucle externe fournit la consigne d'angle θ*, la boucle interne pilote le moteur pour l'atteindre.</span></p>
-
-          <p class="tools"><b><span class="l-en">Tools:</span><span class="l-fr">Outils :</span></b> MATLAB, Simulink, <span class="l-en">state-space modelling, Bode design of lead compensators, state feedback</span><span class="l-fr">représentation d'état, réglage de correcteurs à avance de phase dans le plan de Bode, retour d'état</span></p>
-        </article>
-
-        <!-- Slide 3: Windshield wiper (Projeto de Mecanismos, UNESP, 2026) -->
-        <article class="case slide" id="wp" role="tabpanel" aria-labelledby="tab-wp" hidden>
-          <h3><span class="l-en">Windshield wiper: synthesis of a four-bar mechanism</span><span class="l-fr">Essuie-glace : synthèse d'un mécanisme à quatre barres</span></h3>
-          <p class="meta"><span class="l-en">Mechanism design, UNESP, 2026, team of three</span><span class="l-fr">Conception de mécanismes, UNESP, 2026, équipe de trois</span></p>
-
-          <!-- Video file: limpador-para-brisa.mp4, in the same folder as index.html -->
-          <figure class="figure">
-            <video controls playsinline muted loop preload="metadata" width="1280" height="464" poster="img-poster-limpador.webp">
-              <source src="limpador-para-brisa.mp4" type="video/mp4">
-            </video>
-            <figcaption><span class="l-en">Adams simulation in real time, five seconds: the motor link turns, the two blades sweep in sync, and the graph on the left shows the axial force in a follower link.</span><span class="l-fr">Simulation Adams en temps réel, cinq secondes : le bras moteur tourne, les deux balais balaient en synchronisme, et le graphique de gauche montre l'effort axial dans un bras suiveur.</span></figcaption>
-          </figure>
-
-          <div class="problem">
-            <div>
-              <p class="l-en">The brief: two 77 cm blades must sweep 77° over the windshield of a car, modelled as a trapezoid, driven by one motor that turns continuously. The mechanism combines two four-bar linkages: a crank-rocker that turns the rotation of the motor into the oscillation of the first blade, and a parallelogram that copies this oscillation to the second blade.</p>
-              <p class="l-fr">Le cahier des charges : deux balais de 77 cm doivent balayer 77° sur le pare-brise d'une voiture, modélisé par un trapèze, entraînés par un seul moteur qui tourne en continu. Le mécanisme associe deux quadrilatères articulés : une manivelle-balancier qui transforme la rotation du moteur en oscillation du premier balai, et un parallélogramme qui recopie cette oscillation sur le second balai.</p>
-              <p class="l-en">We checked the mobility with Kutzbach's criterion, which gives one degree of freedom and therefore a single motor, and the type of each linkage with Grashof's criterion. We found the link lengths by graphical synthesis in AutoCAD, then built the model in Linkage and in Adams, where both blades swept 75.8°, in sync.</p>
-              <p class="l-fr">Nous avons vérifié la mobilité avec le critère de Kutzbach, qui donne un degré de liberté et donc un seul moteur, et le type de chaque quadrilatère avec le critère de Grashof. Les longueurs des barres ont été obtenues par synthèse graphique sous AutoCAD, puis le modèle a été construit dans Linkage et dans Adams, où les deux balais ont balayé 75,8°, en synchronisme.</p>
-              <p class="l-en">From the inverse dynamics in Adams, we took the joint forces and the motor torque to size a pin and a link in glass-fibre reinforced polyamide (PA66-GF30) with a safety factor of 2, and to select a 12 V gear motor.</p>
-              <p class="l-fr">À partir de la dynamique inverse dans Adams, nous avons relevé les efforts dans les liaisons et le couple moteur pour dimensionner un axe et une barre en polyamide renforcé de fibres de verre (PA66-GF30) avec un coefficient de sécurité de 2, et pour choisir un motoréducteur 12 V.</p>
-            </div>
-            <div>
-              <table class="spec">
-                <caption><span class="l-en">Checks on the design</span><span class="l-fr">Vérifications de la conception</span></caption>
-                <thead>
-                  <tr>
-                    <th scope="col"><span class="l-en">Criterion</span><span class="l-fr">Critère</span></th>
-                    <th scope="col"><span class="l-en">Target</span><span class="l-fr">Objectif</span></th>
-                    <th scope="col"><span class="l-en">Result</span><span class="l-fr">Résultat</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row"><span class="l-en">Sweep angle</span><span class="l-fr">Angle de balayage</span></th>
-                    <td>77°</td>
-                    <td class="got"><span class="l-en">75.8°</span><span class="l-fr">75,8°</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><span class="l-en">Degrees of freedom</span><span class="l-fr">Degrés de liberté</span></th>
-                    <td>1</td>
-                    <td class="got">1</td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><span class="l-en">Grashof, crank-rocker</span><span class="l-fr">Grashof, manivelle-balancier</span></th>
-                    <td style="white-space:nowrap">s + l ≤ p + q</td>
-                    <td style="white-space:nowrap" class="got"><span class="l-en">51.6 ≤ 57.4</span><span class="l-fr">51,6 ≤ 57,4</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><span class="l-en">Transmission angle</span><span class="l-fr">Angle de transmission</span></th>
-                    <td style="white-space:nowrap">90° ± 50°</td>
-                    <td style="white-space:nowrap" class="got">50° – 130°</td>
-                  </tr>
-                </tbody>
-              </table>
-              <figure class="figure" style="margin-top:20px">
-                <img src="img-sintese-limpador.webp" width="635" height="490" alt="Graphical synthesis of the crank-rocker: the two extreme positions B1 and B2 of the rocker, 77 degrees apart around O4, and the crank pivot O2 on the line B1B2, with the link lengths dimensioned">
-                <figcaption><span class="l-en">Graphical synthesis of the crank-rocker for the 77° sweep, from our report.</span><span class="l-fr">Synthèse graphique de la manivelle-balancier pour le balayage de 77°, issue de notre rapport.</span></figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <p class="tools"><b><span class="l-en">Tools:</span><span class="l-fr">Outils :</span></b> Adams View, Linkage, AutoCAD, LaTeX</p>
-        </article>
+        {% include slide-elementos-finitos.html %}
 
         <div class="car-foot">
           <button type="button" class="car-prev car-wide"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="car-label"></span></button>
