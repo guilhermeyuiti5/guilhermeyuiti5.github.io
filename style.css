@@ -96,6 +96,23 @@ li + li { margin-top: 6px; }
 }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .photo .initials { font-size: 3.4rem; font-weight: 800; font-stretch: 125%; letter-spacing: -0.02em; line-height: 1; }
+/* Photo: cut-out portrait in front of an animated step response */
+.photo { position: relative; background: var(--head); }
+.photo-anim { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.photo img { position: relative; }
+.pa-ref { fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: 3; stroke-dasharray: 12 10; }
+.pa-y { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; }
+.pa-1 { stroke: #38C6FF; }
+.pa-2 { stroke: #9BE3FF; }
+.pa-3 { stroke: #FFFFFF; }
+@media (prefers-reduced-motion: no-preference) {
+  .pa-1 { animation: pa-1 10s linear infinite; }
+  .pa-2 { animation: pa-2 10s linear infinite; }
+  .pa-3 { animation: pa-3 10s linear infinite; }
+}
+@keyframes pa-1 { 0% { stroke-dashoffset: 1.02; opacity: 1; } 22% { stroke-dashoffset: 0; } 86% { opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes pa-2 { 0%, 24% { stroke-dashoffset: 1.02; opacity: 1; } 46% { stroke-dashoffset: 0; } 86% { opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes pa-3 { 0%, 48% { stroke-dashoffset: 1.02; opacity: 1; } 70% { stroke-dashoffset: 0; } 86% { opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 
 .side h1 { font-size: 1.5rem; font-stretch: 118%; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
 .side .role { color: var(--side-muted); margin: 10px 0 0; font-size: 0.9375rem; line-height: 1.45; }
