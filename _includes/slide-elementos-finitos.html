@@ -3,6 +3,14 @@
         <article class="case slide" id="fe" role="tabpanel" aria-labelledby="tab-fe" hidden>
           <h3><span class="l-en">Finite element analysis with Patran and Nastran</span><span class="l-fr">Calcul par éléments finis avec Patran et Nastran</span></h3>
           <p class="meta"><span class="l-en">Computer-aided design and manufacturing, UNESP, 2026</span><span class="l-fr">Conception et fabrication assistées par ordinateur, UNESP, 2026</span></p>
+
+          <!-- Video file: elementos-finitos.mp4, in the same folder as index.html -->
+          <figure class="figure" style="margin-bottom:28px">
+            <video controls playsinline muted loop preload="metadata" width="1280" height="570" poster="img-poster-elementos-finitos.webp">
+              <source src="elementos-finitos.mp4" type="video/mp4">
+            </video>
+            <figcaption><span class="l-en">Deformation of a machine frame animated in Patran, with the vertical (Z) displacement as a colour fringe. Filmed on the lab computer in June 2026.</span><span class="l-fr">Déformation d'un bâti de machine animée sous Patran, avec le déplacement vertical (Z) en dégradé de couleurs. Filmé sur l'ordinateur du laboratoire en juin 2026.</span></figcaption>
+          </figure>
           <p class="l-en">In the second half of the course, after the multibody simulations in Adams, we moved to structural analysis with the finite element method, using the same tools as industry: Patran to build the model and Nastran to solve it.</p>
           <p class="l-en">Working through the MSC Patran training exercises, I learned the whole workflow of a finite element study: importing or building the geometry, choosing the right element type (solid, plate or shell), meshing, defining materials, loads and boundary conditions, solving a linear static case and reading the results with a critical eye, for instance by checking that the stresses stay in the elastic range. The exercises use US units, so SI values are given alongside.</p>
           <p class="l-fr">Dans la seconde moitié du cours, après les simulations multicorps sous Adams, nous sommes passés au calcul de structures par la méthode des éléments finis, avec les mêmes outils que dans l'industrie : Patran pour construire le modèle et Nastran pour le résoudre.</p>
