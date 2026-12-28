@@ -1,0 +1,94 @@
+<!-- Project slide "ta". It is inserted into index.html by GitHub Pages (Jekyll include). Edit the English (l-en) and French (l-fr) texts together. -->
+        <!-- Slide 3: FESTO Testing station, Industry 4.0 (TAI, UNESP, 2026) -->
+        <article class="case slide" id="ta" role="tabpanel" aria-labelledby="tab-ta" hidden>
+          <h3><span class="l-en">Industry 4.0 on a FESTO station: from the PLC to the OEE</span><span class="l-fr">Industrie 4.0 sur une station FESTO : de l'automate au TRS</span></h3>
+          <p class="meta"><span class="l-en">Industrial automation and informatics technologies, UNESP, 2026, team of three</span><span class="l-fr">Technologies d'automatisation et informatique industrielle, UNESP, 2026, équipe de trois</span></p>
+
+          <figure class="figure">
+            <a href="img-tai-dashboard.webp" target="_blank" rel="noopener" style="display:block"><img src="img-tai-dashboard.webp" width="974" height="559" alt="Node-RED dashboard of the Testing station: on the left the state of the cylinders, the part sensor and the counters; in the middle bar charts of parts by colour and of good versus rejected parts; on the right the RESET, START and STOP buttons"></a>
+            <figcaption><span class="l-en">Our Node-RED dashboard: live state of the station, parts counted by colour, good versus rejected parts, and the START, STOP and RESET commands (interface in Portuguese).</span><span class="l-fr">Notre tableau de bord Node-RED : état de la station en direct, pièces comptées par couleur, pièces bonnes et rejetées, et commandes START, STOP et RESET (interface en portugais).</span></figcaption>
+          </figure>
+
+          <div class="problem">
+            <div>
+              <p class="l-en">The FESTO MPS Testing station checks each part that arrives and sorts it: silver and red parts are good, black parts are rejected. Over the semester, we automated the station and then connected it, one layer at a time, to the tools of a connected factory, from the shop floor up to production indicators.</p>
+              <p class="l-fr">La station FESTO MPS Testing contrôle chaque pièce qui arrive et la trie : les pièces argentées et rouges sont bonnes, les noires sont rejetées. Au fil du semestre, nous avons automatisé la station, puis nous l'avons reliée, couche par couche, aux outils d'une usine connectée, de l'atelier jusqu'aux indicateurs de production.</p>
+              <p class="l-en">We programmed the Siemens S7-300 PLC in Ladder. The station recognises a part with two sensors: an optical one for silver parts and a height sensor for red ones. A black part triggers neither, and that is how we identified it, without adding a sensor to the bench.</p>
+              <p class="l-fr">Nous avons programmé l'automate Siemens S7-300 en Ladder. La station reconnaît une pièce avec deux capteurs : un capteur optique pour les pièces argentées et un capteur de hauteur pour les rouges. Une pièce noire n'active ni l'un ni l'autre, et c'est ainsi que nous l'avons identifiée, sans ajouter de capteur au banc.</p>
+              <p class="l-en">On top of the PLC came an Elipse E3 SCADA, MQTT, an edge application in Node-RED, an OPC UA server and a REST API. In the last stage, the edge application computes the overall equipment effectiveness (OEE) of the station in real time.</p>
+              <p class="l-fr">Au-dessus de l'automate, nous avons ajouté une supervision Elipse E3, MQTT, une application edge sous Node-RED, un serveur OPC UA et une API REST. À la dernière étape, l'application edge calcule en temps réel le taux de rendement synthétique (TRS, ou OEE) de la station.</p>
+            </div>
+            <div>
+              <table class="spec">
+                <caption><span class="l-en">OEE computed at the edge</span><span class="l-fr">TRS calculé en périphérie (edge)</span></caption>
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="l-en">Index</span><span class="l-fr">Indice</span></th>
+                    <th scope="col"><span class="l-en">How we computed it</span><span class="l-fr">Notre calcul</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><span class="l-en">Availability</span><span class="l-fr">Disponibilité</span></th>
+                    <td><span class="l-en">running time ÷ time switched on</span><span class="l-fr">temps en marche ÷ temps sous tension</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Performance</th>
+                    <td><span class="l-en">reference cycle time ÷ measured cycle time, part by part</span><span class="l-fr">temps de cycle de référence ÷ temps de cycle mesuré, pièce par pièce</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="l-en">Quality</span><span class="l-fr">Qualité</span></th>
+                    <td><span class="l-en">good parts ÷ all parts</span><span class="l-fr">pièces bonnes ÷ toutes les pièces</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="l-en">OEE</span><span class="l-fr">TRS</span></th>
+                    <td class="got"><span class="l-en">availability × performance × quality</span><span class="l-fr">disponibilité × performance × qualité</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="spec-note"><span class="l-en">Reference cycle times: 6.2 s for a good part and 8.8 s for a rejected one. The indices are shown on gauges in the dashboard.</span><span class="l-fr">Temps de cycle de référence : 6,2 s pour une pièce bonne et 8,8 s pour une pièce rejetée. Les indices sont affichés sur des jauges du tableau de bord.</span></p>
+            </div>
+          </div>
+
+          <h4 class="parts-h"><span class="l-en">Stage by stage</span><span class="l-fr">Étape par étape</span></h4>
+          <div class="parts">
+            <div class="part">
+              <h4><span class="l-en">PLC and SCADA</span><span class="l-fr">Automate et supervision</span></h4>
+              <p class="l-en">In STEP 7, we configured the CPU 313C-2 DP and wrote the Ladder program: commands that merge the physical push buttons with memory bits written by the SCADA, part identification and sorting, counters copied to memory words, and the end-of-cycle and reset logic. In Elipse E3, the Prodave driver reads these bytes and words over MPI and splits them into bits for the animations and the START, STOP and RESET buttons.</p>
+              <p class="l-fr">Sous STEP 7, nous avons configuré la CPU 313C-2 DP et écrit le programme Ladder : des commandes qui combinent les boutons physiques et des mémentos écrits par la supervision, l'identification et le tri des pièces, des compteurs recopiés dans des mots mémoire, et la logique de fin de cycle et de réinitialisation. Dans Elipse E3, le pilote Prodave lit ces octets et ces mots par MPI et les décompose en bits pour les animations et les boutons START, STOP et RESET.</p>
+            </div>
+            <div class="part">
+              <h4><span class="l-en">MQTT and edge dashboard</span><span class="l-fr">MQTT et tableau de bord edge</span></h4>
+              <p class="l-en">Elipse E3 publishes each variable of the station on its own topic of the lab's MQTT broker. In Node-RED, one subscription to all these topics, with quality of service 2, feeds a switch node that sends each message to its branch: station state, part colour, counters, actuators. Commands go back as a short pulse, like a push button pressed and released. Our first attempt packed everything into one JSON message and the values stopped matching the station, so we moved to one tag per variable.</p>
+              <p class="l-fr">Elipse E3 publie chaque variable de la station sur son propre topic du broker MQTT du laboratoire. Dans Node-RED, un seul abonnement à ces topics, avec une qualité de service 2, alimente un nœud switch qui envoie chaque message vers sa branche : état de la station, couleur de la pièce, compteurs, actionneurs. Les commandes repartent sous forme d'impulsion brève, comme un bouton poussoir enfoncé puis relâché. Notre premier essai regroupait tout dans un seul message JSON et les valeurs ne correspondaient plus à la station : nous sommes passés à un tag par variable.</p>
+            </div>
+            <div class="part">
+              <h4><span class="l-en">OPC UA, REST API and OEE</span><span class="l-fr">OPC UA, API REST et TRS</span></h4>
+              <p class="l-en">We built an OPC UA server in Node-RED, with an address space organised into inputs, outputs, buttons and indices. Writing the station state from a client starts, stops or resets the station. A REST API gives the same data as JSON on a GET route and takes START, STOP and RESET as POST requests. We tested both with the Prosys OPC UA client, a web browser and Postman. Last, JavaScript function nodes compute the OEE indices.</p>
+              <p class="l-fr">Nous avons construit un serveur OPC UA sous Node-RED, avec un espace d'adressage organisé en entrées, sorties, boutons et indices. Écrire l'état de la station depuis un client la démarre, l'arrête ou la réinitialise. Une API REST fournit les mêmes données en JSON sur une route GET et reçoit START, STOP et RESET en requêtes POST. Nous avons testé les deux avec le client OPC UA Prosys, un navigateur web et Postman. Enfin, des nœuds function en JavaScript calculent les indices du TRS.</p>
+            </div>
+          </div>
+
+          <ol class="flow" aria-label="System architecture / Architecture du système">
+            <li><div class="box"><b><span class="l-en">FESTO Testing station</span><span class="l-fr">Station FESTO Testing</span></b><span><span class="l-en">optical and height sensors, cylinders</span><span class="l-fr">capteurs optique et de hauteur, vérins</span></span></div></li>
+            <li><div class="box"><b><span class="l-en">Siemens S7-300 PLC</span><span class="l-fr">Automate Siemens S7-300</span></b><span><span class="l-en">Ladder program in STEP 7</span><span class="l-fr">programme Ladder sous STEP 7</span></span></div></li>
+            <li><div class="box"><b><span class="l-en">Elipse E3 SCADA</span><span class="l-fr">Supervision Elipse E3</span></b><span><span class="l-en">Prodave driver over MPI, MQTT driver</span><span class="l-fr">pilote Prodave via MPI, pilote MQTT</span></span></div></li>
+            <li><div class="box"><b><span class="l-en">MQTT broker</span><span class="l-fr">Broker MQTT</span></b><span><span class="l-en">one topic per variable</span><span class="l-fr">un topic par variable</span></span></div></li>
+            <li><div class="box"><b><span class="l-en">Node-RED at the edge</span><span class="l-fr">Node-RED en edge</span></b><span><span class="l-en">dashboard, OPC UA, REST API, OEE</span><span class="l-fr">tableau de bord, OPC UA, API REST, TRS</span></span></div></li>
+          </ol>
+          <p class="flow-cap"><span class="l-en">Each layer was one stage of the project, with its own report. Sensor data go up the chain, and START, STOP and RESET can come back down from any layer.</span><span class="l-fr">Chaque couche a été une étape du projet, avec son propre rapport. Les données des capteurs remontent la chaîne, et START, STOP et RESET peuvent redescendre depuis n'importe quelle couche.</span></p>
+
+          <div class="shots">
+            <figure class="figure">
+              <a href="img-tai-opcua.webp" target="_blank" rel="noopener" style="display:block"><img src="img-tai-opcua.webp" width="1203" height="445" loading="lazy" alt="Data view of the Prosys OPC UA client with eleven nodes of our server, such as current part colour, station state, part presence and the counters of good, silver, black, rejected and red parts, all with status GOOD"></a>
+              <figcaption><span class="l-en">The Prosys OPC UA client subscribed to our server: part colour, station state and counters update live (in Portuguese).</span><span class="l-fr">Le client OPC UA Prosys abonné à notre serveur : couleur de la pièce, état de la station et compteurs se mettent à jour en direct (en portugais).</span></figcaption>
+            </figure>
+            <figure class="figure">
+              <img src="img-tai-elipse.webp" width="719" height="363" loading="lazy" alt="Operation screen of the Elipse E3 SCADA: a drawing of the station's lift and ejection cylinder, the START lamp lit in green, STOP and RESET buttons, and a status panel with the cylinder state and the parts counted by colour">
+              <figcaption><span class="l-en">Operation screen in Elipse E3: START lamp lit, state of the cylinders and parts counted by colour.</span><span class="l-fr">Écran d'exploitation sous Elipse E3 : voyant START allumé, état des vérins et pièces comptées par couleur.</span></figcaption>
+            </figure>
+          </div>
+
+          <p class="status"><span class="l-en">Everything ran on the real station in the lab. The physical panel, the SCADA, the dashboard, the OPC UA client and Postman all drive the same station, and the indices react as soon as a part is rejected or the feed is delayed.</span><span class="l-fr">Tout a fonctionné sur la vraie station du laboratoire. Le pupitre physique, la supervision, le tableau de bord, le client OPC UA et Postman pilotent tous la même station, et les indices réagissent dès qu'une pièce est rejetée ou que l'alimentation prend du retard.</span></p>
+          <p class="tools"><b><span class="l-en">Tools:</span><span class="l-fr">Outils :</span></b> Siemens SIMATIC Manager (STEP 7, Ladder), Elipse E3, MQTT, Node-RED, OPC UA, Prosys OPC UA Client, REST, Postman, JavaScript</p>
+        </article>
