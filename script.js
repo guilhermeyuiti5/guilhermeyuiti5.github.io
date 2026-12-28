@@ -125,8 +125,11 @@
     sections.forEach(function (s) { if (s.offsetTop <= y) current = s; });
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
     links.forEach(function (a) { a.classList.remove("on"); a.removeAttribute("aria-current"); });
-    var a = byId[current.id];
-    if (a) { a.classList.add("on"); a.setAttribute("aria-current", "true"); }
+    // sections shown side by side share the same top: highlight all of them
+    sections.forEach(function (s) {
+      var a = byId[s.id];
+      if (a && Math.abs(s.offsetTop - current.offsetTop) < 4) { a.classList.add("on"); a.setAttribute("aria-current", "true"); }
+    });
   }
   var ticking = false;
   window.addEventListener("scroll", function () {
