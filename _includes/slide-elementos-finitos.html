@@ -1,0 +1,59 @@
+<!-- Project slide "fe". It is inserted into index.html by GitHub Pages (Jekyll include). Edit the English (l-en) and French (l-fr) texts together. -->
+        <!-- Slide 4: Finite element analysis (CAD/CAM course, UNESP, 2026). Images: img-fem-*.webp -->
+        <article class="case slide" id="fe" role="tabpanel" aria-labelledby="tab-fe" hidden>
+          <h3><span class="l-en">Finite element analysis with Patran and Nastran</span><span class="l-fr">Calcul par éléments finis avec Patran et Nastran</span></h3>
+          <p class="meta"><span class="l-en">Computer-aided design and manufacturing, UNESP, 2026</span><span class="l-fr">Conception et fabrication assistées par ordinateur, UNESP, 2026</span></p>
+          <p class="l-en">In the second half of the course, after the multibody simulations in Adams, we moved to structural analysis with the finite element method: Patran to build the model (geometry, mesh, materials, loads and boundary conditions) and Nastran to solve it. I ran these three linear static analyses, which are guided exercises from the MSC Patran training workbook. The workbook uses US units, so SI values are given alongside.</p>
+          <p class="l-fr">Dans la seconde moitié du cours, après les simulations multicorps sous Adams, nous sommes passés au calcul de structures par la méthode des éléments finis : Patran pour construire le modèle (géométrie, maillage, matériaux, chargements et conditions aux limites) et Nastran pour le résoudre. J'ai réalisé ces trois calculs statiques linéaires, qui sont des exercices guidés du manuel de formation MSC Patran. Le manuel utilise les unités américaines, d'où les valeurs SI indiquées à côté.</p>
+          <div class="fea">
+            <div class="fea-row">
+              <a class="fea-img" href="img-fem-pistao.webp" target="_blank" rel="noopener"><img src="img-fem-pistao.webp" width="1058" height="419" loading="lazy" alt="Patran plot of the piston head meshed with tetrahedra, with the pressure arrows on the crown and the von Mises stress fringe, maximum 3.14e4 psi"></a>
+              <div>
+                <h4><span class="l-en">Piston head</span><span class="l-fr">Tête de piston</span></h4>
+                <dl>
+                <dt><span class="l-en">Model</span><span class="l-fr">Modèle</span></dt>
+                <dd><span class="l-en">Steel piston, imported as a Parasolid solid</span><span class="l-fr">Piston en acier, importé en solide Parasolid</span></dd>
+                <dt><span class="l-en">Mesh</span><span class="l-fr">Maillage</span></dt>
+                <dd><span class="l-en">3D solid elements (Tet10)</span><span class="l-fr">Éléments solides 3D (Tet10)</span></dd>
+                <dt><span class="l-en">Loads</span><span class="l-fr">Chargement</span></dt>
+                <dd><span class="l-en">1,200 psi (8.3 MPa) on the crown, pin bosses fixed</span><span class="l-fr">1 200 psi (8,3 MPa) sur la tête, alésages de l'axe bloqués</span></dd>
+                <dt><span class="l-en">Result</span><span class="l-fr">Résultat</span></dt>
+                <dd><span class="l-en">Von Mises stress up to 31.4 ksi (217 MPa) and 0.06 mm of displacement: below the yield strength of a typical structural steel (about 250 MPa), so the linear elastic model holds.</span><span class="l-fr">Contrainte de von Mises jusqu'à 31,4 ksi (217 MPa) et 0,06 mm de déplacement : sous la limite d'élasticité d'un acier de construction courant (environ 250 MPa), donc le modèle élastique linéaire reste valable.</span></dd>
+                </dl>
+              </div>
+            </div>
+            <div class="fea-row">
+              <a class="fea-img" href="img-fem-placa.webp" target="_blank" rel="noopener"><img src="img-fem-placa.webp" width="1071" height="462" loading="lazy" alt="Patran plot of the cantilever plate, undeformed mesh and deformed shape with the axial stress fringe, maximum 2.52e4 psi at the clamped end"></a>
+              <div>
+                <h4><span class="l-en">Cantilever plate</span><span class="l-fr">Plaque en console</span></h4>
+                <dl>
+                <dt><span class="l-en">Model</span><span class="l-fr">Modèle</span></dt>
+                <dd><span class="l-en">Aluminium plate clamped at one end</span><span class="l-fr">Plaque en aluminium encastrée à une extrémité</span></dd>
+                <dt><span class="l-en">Mesh</span><span class="l-fr">Maillage</span></dt>
+                <dd><span class="l-en">2D plate elements, in bending</span><span class="l-fr">Éléments plaque 2D, en flexion</span></dd>
+                <dt><span class="l-en">Loads</span><span class="l-fr">Chargement</span></dt>
+                <dd><span class="l-en">8 lbf (36 N) at the free end</span><span class="l-fr">8 lbf (36 N) à l'extrémité libre</span></dd>
+                <dt><span class="l-en">Result</span><span class="l-fr">Résultat</span></dt>
+                <dd><span class="l-en">Axial stress up to 25.2 ksi (174 MPa) at the clamped end and a tip deflection of 0.40 in (10.2 mm).</span><span class="l-fr">Contrainte axiale jusqu'à 25,2 ksi (174 MPa) à l'encastrement et une flèche de 0,40 in (10,2 mm) en bout.</span></dd>
+                </dl>
+              </div>
+            </div>
+            <div class="fea-row">
+              <a class="fea-img" href="img-fem-quadro.webp" target="_blank" rel="noopener"><img src="img-fem-quadro.webp" width="1200" height="444" loading="lazy" alt="Patran plot of the frame of perforated I-beams with the von Mises stress fringe, maximum 5.40e3 psi near the joints"></a>
+              <div>
+                <h4><span class="l-en">Frame</span><span class="l-fr">Châssis</span></h4>
+                <dl>
+                <dt><span class="l-en">Model</span><span class="l-fr">Modèle</span></dt>
+                <dd><span class="l-en">Aluminium frame of perforated I-beams, modelled with surfaces</span><span class="l-fr">Châssis en aluminium de poutres en I percées, modélisé par surfaces</span></dd>
+                <dt><span class="l-en">Mesh</span><span class="l-fr">Maillage</span></dt>
+                <dd><span class="l-en">2D shell elements, with the adjacent meshes connected</span><span class="l-fr">Éléments coque 2D, avec les maillages adjacents raccordés</span></dd>
+                <dt><span class="l-en">Loads</span><span class="l-fr">Chargement</span></dt>
+                <dd><span class="l-en">Dead, operating and gravity loads</span><span class="l-fr">Charges permanentes, d'exploitation et de gravité</span></dd>
+                <dt><span class="l-en">Result</span><span class="l-fr">Résultat</span></dt>
+                <dd><span class="l-en">Von Mises stress up to 5.4 ksi (37 MPa), near the joints. I also plotted the stress tensor in two coordinate systems to compare them.</span><span class="l-fr">Contrainte de von Mises jusqu'à 5,4 ksi (37 MPa), près des liaisons. J'ai aussi tracé le tenseur des contraintes dans deux repères pour les comparer.</span></dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <p class="tools"><b><span class="l-en">Tools:</span><span class="l-fr">Outils :</span></b> MSC Patran, MSC Nastran <span class="l-en">(linear static, SOL 101)</span><span class="l-fr">(statique linéaire, SOL 101)</span>, Adams</p>
+        </article>

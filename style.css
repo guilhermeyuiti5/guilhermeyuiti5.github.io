@@ -231,6 +231,15 @@ figure { margin: 0; }
 .case video { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--rule); background: #000; }
 .scheme-row { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .case video.vvideo { width: auto; max-width: 100%; max-height: 520px; margin: 0 auto; }
+.fea { display: grid; gap: 28px; margin-top: 28px; }
+.fea-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; padding-top: 28px; border-top: 1px solid var(--rule); }
+.fea-row:first-child { padding-top: 0; border-top: 0; }
+.fea-img { display: block; }
+.fea-img img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
+.fea-row h4 { font-size: 1.0625rem; margin-bottom: 10px; }
+.fea-row dl { margin: 0; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 6px 12px; font-size: 0.9375rem; }
+.fea-row dt { color: var(--muted); }
+.fea-row dd { margin: 0; }
 .diagram { margin-top: 36px; overflow-x: auto; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 16px; }
 .diagram svg { display: block; width: 100%; min-width: 560px; height: auto; }
 .diagram .plant { fill: var(--blue); fill-opacity: .1; }
@@ -346,7 +355,7 @@ footer { padding: 28px 64px 40px; color: var(--muted); font-size: 0.875rem; disp
   .flow li:last-child { padding-bottom: 0; }
   .flow li:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: 2px; width: 2px; height: 12px; }
   .shots { grid-template-columns: minmax(0, 1fr); }
-  .media-2, .scheme-row { grid-template-columns: minmax(0, 1fr); }
+  .media-2, .scheme-row, .fea-row { grid-template-columns: minmax(0, 1fr); }
   .case video.vvideo { max-height: 60vh; }
 }
 @media (max-width: 680px) {
@@ -359,6 +368,7 @@ footer { padding: 28px 64px 40px; color: var(--muted); font-size: 0.875rem; disp
   .car-nav { align-items: stretch; }
   .car-tabs { width: 100%; }
   .car-tabs button { flex: 1 1 0; padding: 6px 6px 10px; font-size: 0.875rem; }
+  .car-tabs button small { display: none; }
   .car-arrows { display: none; }
   .car-foot { flex-wrap: wrap; }
   .car-wide { padding: 9px 12px; font-size: 0.875rem; }

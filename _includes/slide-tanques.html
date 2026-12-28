@@ -1,0 +1,100 @@
+<!-- Project slide "pi". It is inserted into index.html by GitHub Pages (Jekyll include). Edit the English (l-en) and French (l-fr) texts together. -->
+        <!-- Slide 1: Projeto Integrador (UNESP, 2025) -->
+        <article class="case slide" id="pi" role="tabpanel" aria-labelledby="tab-pi">
+        <h3><span class="l-en">Digital twin for the level control of two coupled tanks</span><span class="l-fr">Jumeau numérique pour la régulation de niveau de deux réservoirs couplés</span></h3>
+        <p class="meta"><span class="l-en">Integrator project, Control Laboratory I and Computer Systems, UNESP, 2025, team of eight</span><span class="l-fr">Projet intégrateur, Laboratoire de commande I et Systèmes informatiques, UNESP, 2025, équipe de huit</span></p>
+
+        <div class="scheme-row">
+          <figure class="figure scheme">
+          <img src="img-dts200.webp" width="778" height="417" alt="Diagram of the Amira DTS200 bench: three tanks T1, T3 and T2 side by side, pumps P1 and P2 at the ends, coupling valves between the tanks and outlet valves under each tank, with levels h1, h3 and h2">
+          <figcaption>
+            <span class="l-en">The Amira DTS200 three-tank bench. The project uses tanks T1 and T3: pump P1 fills T1, which drains into T3 through a coupling valve, and T3 empties into the reservoir. Diagram from the DTS200 documentation (labels in Portuguese).</span>
+            <span class="l-fr">Le banc à trois réservoirs Amira DTS200. Le projet utilise les réservoirs T1 et T3 : la pompe P1 remplit T1, qui se vide dans T3 par une vanne de couplage, et T3 se vide dans le bac. Schéma issu de la documentation du DTS200 (légendes en portugais).</span>
+          </figcaption>
+        </figure>
+          <!-- Video file: tanque.mp4, in the same folder as index.html -->
+          <figure class="figure">
+            <video class="vvideo" controls playsinline muted preload="metadata" width="478" height="850" poster="img-poster-tanque.webp">
+              <source src="tanque.mp4" type="video/mp4">
+            </video>
+            <figcaption><span class="l-en">A tank of the bench in closed loop: the level rises and settles at its setpoint.</span><span class="l-fr">Un réservoir du banc en boucle fermée : le niveau monte puis se stabilise à sa consigne.</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="problem">
+          <div>
+            <p class="l-en">The goal was to hold the water level h₃ of tank 3 at its setpoint by driving the pump of tank 1. An ESP32 runs the controller, and a web system supervises the plant, stores its measurements and sends it new setpoints.</p>
+            <p class="l-fr">L'objectif était de maintenir le niveau d'eau h₃ du réservoir 3 à sa consigne en pilotant la pompe du réservoir 1. Un ESP32 exécute le correcteur, et un système web supervise le procédé, enregistre ses mesures et lui envoie de nouvelles consignes.</p>
+            <p class="l-en">We compared three PID designs on the linearised model. The one tuned by pole placement met the specification with margin.</p>
+            <p class="l-fr">Nous avons comparé trois réglages de PID sur le modèle linéarisé. Celui réglé par placement de pôles respecte le cahier des charges avec de la marge.</p>
+          </div>
+          <div>
+            <table class="spec">
+              <caption><span class="l-en">Pole-placement PID, step response</span><span class="l-fr">PID par placement de pôles, réponse indicielle</span></caption>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="l-en">Criterion</span><span class="l-fr">Critère</span></th>
+                  <th scope="col"><span class="l-en">Required</span><span class="l-fr">Exigé</span></th>
+                  <th scope="col"><span class="l-en">Achieved</span><span class="l-fr">Obtenu</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span class="l-en">Overshoot</span><span class="l-fr">Dépassement</span></th>
+                  <td>≤ 5 %</td>
+                  <td class="got"><span class="l-en">1.7 %</span><span class="l-fr">1,7 %</span><span class="met"><span class="l-en">met</span><span class="l-fr">respecté</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="l-en">Settling time (2 %)</span><span class="l-fr">Temps de réponse à 2 %</span></th>
+                  <td>≤ 500 s</td>
+                  <td class="got">212 s<span class="met"><span class="l-en">met</span><span class="l-fr">respecté</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="spec-note"><span class="l-en">Simulated in MATLAB for a setpoint step to 4.3 cm.</span><span class="l-fr">Simulé sous MATLAB pour un échelon de consigne de 4,3 cm.</span></p>
+          </div>
+        </div>
+
+        <h4 class="parts-h"><span class="l-en">What I worked on</span><span class="l-fr">Ce sur quoi j'ai travaillé</span></h4>
+        <div class="parts">
+          <div class="part">
+            <h4><span class="l-en">Signal conditioning</span><span class="l-fr">Conditionnement des signaux</span></h4>
+            <p class="l-en">We studied the board that adapts the bench's ±10 V signals to the 0–3 V range of the ESP32: adjustable gain, a first-order low-pass filter at 995 Hz, an offset stage and a Schottky-diode clamp that protects the ADC, plus the way back through the DAC. We then calibrated the ESP32's ADC against an oscilloscope, with a linear fit of R² = 0.999.</p>
+            <p class="l-fr">Nous avons étudié la carte qui adapte les signaux ±10 V du banc à la plage 0–3 V de l'ESP32 : gain réglable, filtre passe-bas du premier ordre à 995 Hz, étage d'offset et écrêteur à diodes Schottky qui protège le CAN, ainsi que le chemin retour par le CNA. Nous avons ensuite étalonné le CAN de l'ESP32 à l'oscilloscope, avec un ajustement linéaire de R² = 0,999.</p>
+          </div>
+          <div class="part">
+            <h4><span class="l-en">Controller design</span><span class="l-fr">Conception du correcteur</span></h4>
+            <p class="l-en">We modelled the two tanks with Torricelli's law, linearised the model around a level of 4.3 cm and compared three PID designs: pole placement, MATLAB's pidtune and the tuning of our reference article. In a second exercise, we implemented a PID as discrete code with a zero-order hold in Simulink, and its response matched the continuous design.</p>
+            <p class="l-fr">Nous avons modélisé les deux réservoirs avec la loi de Torricelli, linéarisé le modèle autour d'un niveau de 4,3 cm et comparé trois réglages de PID : placement de pôles, pidtune de MATLAB et le réglage de notre article de référence. Dans un second exercice, nous avons implanté un PID sous forme de code discret avec bloqueur d'ordre zéro dans Simulink, et sa réponse correspond à celle du réglage continu.</p>
+          </div>
+          <div class="part">
+            <h4><span class="l-en">Back end in Node-RED</span><span class="l-fr">Back-end sous Node-RED</span></h4>
+            <p class="l-en">We built the server in Node-RED with a MySQL database: a REST API where the ESP32 authenticates with a key, passwords hashed with bcrypt, measurements encrypted with AES, separate access for administrators and users, audit logs, and setpoint commands that travel from the dashboard to the ESP32.</p>
+            <p class="l-fr">Nous avons construit le serveur sous Node-RED avec une base MySQL : une API REST où l'ESP32 s'authentifie par clé, des mots de passe hachés avec bcrypt, des mesures chiffrées en AES, des accès distincts pour administrateurs et utilisateurs, un journal d'audit et des commandes de consigne qui vont du tableau de bord jusqu'à l'ESP32.</p>
+          </div>
+        </div>
+
+        <ol class="flow" aria-label="System architecture / Architecture du système">
+          <li><div class="box"><b><span class="l-en">Two-tank bench</span><span class="l-fr">Banc à réservoirs</span></b><span>Amira DTS200, ±10 V</span></div></li>
+          <li><div class="box"><b><span class="l-en">Conditioning board</span><span class="l-fr">Carte de conditionnement</span></b><span>±10 V ↔ 0–3 V</span></div></li>
+          <li><div class="box"><b>ESP32</b><span><span class="l-en">measures the level and runs the PID</span><span class="l-fr">mesure le niveau et exécute le PID</span></span></div></li>
+          <li><div class="box"><b><span class="l-en">Node-RED server</span><span class="l-fr">Serveur Node-RED</span></b><span><span class="l-en">REST API, MySQL, logs</span><span class="l-fr">API REST, MySQL, journaux</span></span></div></li>
+          <li><div class="box"><b><span class="l-en">Web dashboard</span><span class="l-fr">Tableau de bord web</span></b><span><span class="l-en">monitoring and setpoints</span><span class="l-fr">supervision et consignes</span></span></div></li>
+        </ol>
+        <p class="flow-cap"><span class="l-en">How the system fits together: measurements go up the chain, setpoints come back down.</span><span class="l-fr">Organisation du système : les mesures remontent la chaîne, les consignes la redescendent.</span></p>
+
+        <div class="shots">
+          <figure class="figure">
+            <img src="img-dashboard-admin.webp" width="920" height="514" alt="Dashboard of the tank system, administrator view, with links to current measurements, history, system logs, user registration and command history">
+            <figcaption><span class="l-en">Dashboard, administrator view: monitoring, logs, users and command history (interface in Portuguese).</span><span class="l-fr">Tableau de bord, vue administrateur : supervision, journaux, utilisateurs et historique des commandes (interface en portugais).</span></figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="img-dashboard-setpoint.webp" width="596" height="497" alt="Page to send a new setpoint, with the latest measurements of the three tanks in JSON">
+            <figcaption><span class="l-en">Sending a new setpoint and reading the latest measurements.</span><span class="l-fr">Envoi d'une nouvelle consigne et lecture des dernières mesures.</span></figcaption>
+          </figure>
+        </div>
+
+        <p class="status"><span class="l-en">The controllers were validated in MATLAB and Simulink, then tested on the real bench. The web system was tested end to end with a Python script that emulates the ESP32.</span><span class="l-fr">Les correcteurs ont été validés sous MATLAB et Simulink, puis testés sur le vrai banc. Le système web a été testé de bout en bout avec un script Python qui émule l'ESP32.</span></p>
+        <p class="tools"><b><span class="l-en">Tools:</span><span class="l-fr">Outils :</span></b> MATLAB, Simulink, Control System Designer, ESP32, Node-RED, MySQL, Python, oscilloscope</p>
+        <p class="tools"><a href="https://github.com/fkumagae/Projeto-Integrador-Tanques" target="_blank" rel="noopener"><span class="l-en">Team repository (web system)</span><span class="l-fr">Dépôt de l'équipe (système web)</span></a></p>
+        </article>

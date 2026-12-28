@@ -1,0 +1,101 @@
+<!-- Project slide "bb". It is inserted into index.html by GitHub Pages (Jekyll include). Edit the English (l-en) and French (l-fr) texts together. -->
+        <!-- Slide 2: Ball and beam (LCON II, UNESP, 2026) -->
+        <article class="case slide" id="bb" role="tabpanel" aria-labelledby="tab-bb" hidden>
+          <h3><span class="l-en">Ball and beam: from cascade lead compensators to state feedback</span><span class="l-fr">Bille sur rail : des correcteurs à avance de phase en cascade au retour d'état</span></h3>
+          <p class="meta"><span class="l-en">Lab experiment, Control Laboratory II, UNESP, 2026</span><span class="l-fr">Travaux pratiques, Laboratoire de commande II, UNESP, 2026</span></p>
+
+          <!-- Video files: barra-bola-bancada.mp4 and barra-bola-simulacao.mp4, in the same folder as index.html -->
+          <div class="media-2">
+            <figure class="figure">
+              <video controls playsinline muted preload="metadata" width="832" height="464" poster="img-poster-barra-bola-bancada.webp">
+                <source src="barra-bola-bancada.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="l-en">The real ball and beam in the lab, controlled by state feedback.</span><span class="l-fr">Le vrai système bille sur rail au laboratoire, commandé par retour d'état.</span></figcaption>
+            </figure>
+            <figure class="figure">
+              <video controls playsinline muted preload="metadata" width="1280" height="720" poster="img-poster-barra-bola-simulacao.webp">
+                <source src="barra-bola-simulacao.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="l-en">The Simulink simulation: 3D animation of the model and tracking of a sine reference.</span><span class="l-fr">La simulation Simulink : animation 3D du modèle et suivi d'une consigne sinusoïdale.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="problem">
+            <div>
+              <p class="l-en">A DC motor tilts a beam to roll a ball to a desired position x*. We built the model from the dynamics of the rolling ball, the geometry of the lever arm and the electrical and mechanical equations of the motor, and wrote it in state space with five states: ball position and speed, armature current, motor angle and motor speed.</p>
+              <p class="l-fr">Un moteur à courant continu incline un rail pour amener une bille à la position souhaitée x*. Nous avons construit le modèle à partir de la dynamique de la bille qui roule, de la géométrie du bras de levier et des équations électriques et mécaniques du moteur, puis nous l'avons écrit en représentation d'état avec cinq états : position et vitesse de la bille, courant d'induit, angle et vitesse du moteur.</p>
+              <p class="l-en">The model is output controllable, but the open loop is unstable, with three poles at the origin. We controlled it with two loops in cascade, each with a phase-lead compensator designed in the frequency domain, and kept the outer loop a decade slower than the inner one so that the two stay decoupled.</p>
+              <p class="l-fr">Le modèle est commandable en sortie, mais la boucle ouverte est instable, avec trois pôles à l'origine. Nous l'avons commandé avec deux boucles en cascade, chacune avec un correcteur à avance de phase réglé dans le domaine fréquentiel, la boucle externe étant une décade plus lente que la boucle interne pour que les deux restent découplées.</p>
+              <p class="l-en">We validated the design in Simulink, with a 3D animation of the system, by tracking sine, square and sawtooth references, and studied the effect of the actuator saturations.</p>
+              <p class="l-en">On the real bench in the lab, we then controlled the ball with state feedback designed on the state-space model.</p>
+              <p class="l-fr">Nous avons validé la conception sous Simulink, avec une animation 3D du système, en suivant des consignes sinusoïdales, carrées et en dents de scie, et étudié l'effet des saturations de l'actionneur.</p>
+              <p class="l-fr">Sur le vrai banc, au laboratoire, nous avons ensuite commandé la bille par un retour d'état conçu à partir de la représentation d'état.</p>
+            </div>
+            <div>
+              <table class="spec">
+                <caption><span class="l-en">Cascade design, specification</span><span class="l-fr">Réglage en cascade, cahier des charges</span></caption>
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="l-en">Loop</span><span class="l-fr">Boucle</span></th>
+                    <th scope="col"><span class="l-en">Phase margin</span><span class="l-fr">Marge de phase</span></th>
+                    <th scope="col"><span class="l-en">Crossover</span><span class="l-fr">Pulsation de coupure</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><span class="l-en">Inner, motor angle θ</span><span class="l-fr">Interne, angle moteur θ</span></th>
+                    <td>75° – 80°</td>
+                    <td><span class="l-en">about 60 rad/s</span><span class="l-fr">environ 60 rad/s</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="l-en">Outer, ball position x</span><span class="l-fr">Externe, position x de la bille</span></th>
+                    <td>85° – 90°</td>
+                    <td><span class="l-en">a decade lower</span><span class="l-fr">une décade plus bas</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="spec-note"><span class="l-en">Both loops use a phase-lead compensator.</span><span class="l-fr">Les deux boucles utilisent un correcteur à avance de phase.</span></p>
+            </div>
+          </div>
+
+          <div class="diagram" role="img" aria-label="Cascade control: the outer controller Gc1 turns the position error into an angle setpoint θ*, the inner controller Gc2 turns the angle error into the motor voltage Va, which drives θ(s)/Va(s) and then x(s)/θ(s); θ and x are fed back to the inner and outer loops.">
+            <svg viewBox="0 0 700 170" aria-hidden="true" focusable="false">
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker></defs>
+              <g fill="none" stroke="currentColor" stroke-width="1.6">
+                <line x1="10" y1="60" x2="52" y2="60" marker-end="url(#arr)"/>
+                <circle cx="64" cy="60" r="12"/>
+                <line x1="76" y1="60" x2="104" y2="60" marker-end="url(#arr)"/>
+                <rect x="106" y="40" width="70" height="40" rx="3"/>
+                <line x1="176" y1="60" x2="232" y2="60" marker-end="url(#arr)"/>
+                <circle cx="244" cy="60" r="12"/>
+                <line x1="256" y1="60" x2="284" y2="60" marker-end="url(#arr)"/>
+                <rect x="286" y="40" width="70" height="40" rx="3"/>
+                <line x1="356" y1="60" x2="404" y2="60" marker-end="url(#arr)"/>
+                <rect class="plant" x="406" y="34" width="96" height="52" rx="3"/>
+                <line x1="502" y1="60" x2="552" y2="60" marker-end="url(#arr)"/>
+                <rect class="plant" x="554" y="34" width="96" height="52" rx="3"/>
+                <line x1="650" y1="60" x2="694" y2="60" marker-end="url(#arr)"/>
+                <polyline points="528,60 528,112 244,112 244,74" marker-end="url(#arr)"/>
+                <polyline points="672,60 672,150 64,150 64,74" marker-end="url(#arr)"/>
+              </g>
+              <g fill="currentColor" font-family="inherit" font-size="15" text-anchor="middle">
+                <text x="22" y="50">x*</text>
+                <text x="141" y="65" font-weight="700">G<tspan font-size="11" dy="4">c1</tspan></text>
+                <text x="206" y="50">θ*</text>
+                <text x="321" y="65" font-weight="700">G<tspan font-size="11" dy="4">c2</tspan></text>
+                <text x="380" y="50">V<tspan font-size="11" dy="4">a</tspan></text>
+                <text x="454" y="65">θ(s)/V<tspan font-size="11" dy="4">a</tspan><tspan dy="-4">(s)</tspan></text>
+                <text x="526" y="50">θ</text>
+                <text x="602" y="65">x(s)/θ(s)</text>
+                <text x="684" y="50">x</text>
+                <text x="232" y="96" font-size="13">−</text>
+                <text x="52" y="96" font-size="13">−</text>
+                <text x="48" y="46" font-size="13">+</text>
+                <text x="228" y="46" font-size="13">+</text>
+              </g>
+            </svg>
+          </div>
+          <p class="flow-cap"><span class="l-en">Cascade structure: the outer loop gives the angle setpoint θ*, the inner loop drives the motor to reach it.</span><span class="l-fr">Structure en cascade : la boucle externe fournit la consigne d'angle θ*, la boucle interne pilote le moteur pour l'atteindre.</span></p>
+
+          <p class="tools"><b><span class="l-en">Tools:</span><span class="l-fr">Outils :</span></b> MATLAB, Simulink, <span class="l-en">state-space modelling, Bode design of lead compensators, state feedback</span><span class="l-fr">représentation d'état, réglage de correcteurs à avance de phase dans le plan de Bode, retour d'état</span></p>
+        </article>

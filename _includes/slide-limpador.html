@@ -1,0 +1,65 @@
+<!-- Project slide "wp". It is inserted into index.html by GitHub Pages (Jekyll include). Edit the English (l-en) and French (l-fr) texts together. -->
+        <!-- Slide 3: Windshield wiper (Projeto de Mecanismos, UNESP, 2026) -->
+        <article class="case slide" id="wp" role="tabpanel" aria-labelledby="tab-wp" hidden>
+          <h3><span class="l-en">Windshield wiper: synthesis of a four-bar mechanism</span><span class="l-fr">Essuie-glace : synthèse d'un mécanisme à quatre barres</span></h3>
+          <p class="meta"><span class="l-en">Mechanism design, UNESP, 2026, team of three</span><span class="l-fr">Conception de mécanismes, UNESP, 2026, équipe de trois</span></p>
+
+          <!-- Video file: limpador-para-brisa.mp4, in the same folder as index.html -->
+          <figure class="figure">
+            <video controls playsinline muted loop preload="metadata" width="1280" height="464" poster="img-poster-limpador.webp">
+              <source src="limpador-para-brisa.mp4" type="video/mp4">
+            </video>
+            <figcaption><span class="l-en">Adams simulation in real time, five seconds: the motor link turns, the two blades sweep in sync, and the graph on the left shows the axial force in a follower link.</span><span class="l-fr">Simulation Adams en temps réel, cinq secondes : le bras moteur tourne, les deux balais balaient en synchronisme, et le graphique de gauche montre l'effort axial dans un bras suiveur.</span></figcaption>
+          </figure>
+
+          <div class="problem">
+            <div>
+              <p class="l-en">The brief: two 77 cm blades must sweep 77° over the windshield of a car, modelled as a trapezoid, driven by one motor that turns continuously. The mechanism combines two four-bar linkages: a crank-rocker that turns the rotation of the motor into the oscillation of the first blade, and a parallelogram that copies this oscillation to the second blade.</p>
+              <p class="l-fr">Le cahier des charges : deux balais de 77 cm doivent balayer 77° sur le pare-brise d'une voiture, modélisé par un trapèze, entraînés par un seul moteur qui tourne en continu. Le mécanisme associe deux quadrilatères articulés : une manivelle-balancier qui transforme la rotation du moteur en oscillation du premier balai, et un parallélogramme qui recopie cette oscillation sur le second balai.</p>
+              <p class="l-en">We checked the mobility with Kutzbach's criterion, which gives one degree of freedom and therefore a single motor, and the type of each linkage with Grashof's criterion. We found the link lengths by graphical synthesis in AutoCAD, then built the model in Linkage and in Adams, where both blades swept 75.8°, in sync.</p>
+              <p class="l-fr">Nous avons vérifié la mobilité avec le critère de Kutzbach, qui donne un degré de liberté et donc un seul moteur, et le type de chaque quadrilatère avec le critère de Grashof. Les longueurs des barres ont été obtenues par synthèse graphique sous AutoCAD, puis le modèle a été construit dans Linkage et dans Adams, où les deux balais ont balayé 75,8°, en synchronisme.</p>
+              <p class="l-en">From the inverse dynamics in Adams, we took the joint forces and the motor torque to size a pin and a link in glass-fibre reinforced polyamide (PA66-GF30) with a safety factor of 2, and to select a 12 V gear motor.</p>
+              <p class="l-fr">À partir de la dynamique inverse dans Adams, nous avons relevé les efforts dans les liaisons et le couple moteur pour dimensionner un axe et une barre en polyamide renforcé de fibres de verre (PA66-GF30) avec un coefficient de sécurité de 2, et pour choisir un motoréducteur 12 V.</p>
+            </div>
+            <div>
+              <table class="spec">
+                <caption><span class="l-en">Checks on the design</span><span class="l-fr">Vérifications de la conception</span></caption>
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="l-en">Criterion</span><span class="l-fr">Critère</span></th>
+                    <th scope="col"><span class="l-en">Target</span><span class="l-fr">Objectif</span></th>
+                    <th scope="col"><span class="l-en">Result</span><span class="l-fr">Résultat</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><span class="l-en">Sweep angle</span><span class="l-fr">Angle de balayage</span></th>
+                    <td>77°</td>
+                    <td class="got"><span class="l-en">75.8°</span><span class="l-fr">75,8°</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="l-en">Degrees of freedom</span><span class="l-fr">Degrés de liberté</span></th>
+                    <td>1</td>
+                    <td class="got">1</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="l-en">Grashof, crank-rocker</span><span class="l-fr">Grashof, manivelle-balancier</span></th>
+                    <td style="white-space:nowrap">s + l ≤ p + q</td>
+                    <td style="white-space:nowrap" class="got"><span class="l-en">51.6 ≤ 57.4</span><span class="l-fr">51,6 ≤ 57,4</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="l-en">Transmission angle</span><span class="l-fr">Angle de transmission</span></th>
+                    <td style="white-space:nowrap">90° ± 50°</td>
+                    <td style="white-space:nowrap" class="got">50° – 130°</td>
+                  </tr>
+                </tbody>
+              </table>
+              <figure class="figure" style="margin-top:20px">
+                <img src="img-sintese-limpador.webp" width="635" height="490" alt="Graphical synthesis of the crank-rocker: the two extreme positions B1 and B2 of the rocker, 77 degrees apart around O4, and the crank pivot O2 on the line B1B2, with the link lengths dimensioned">
+                <figcaption><span class="l-en">Graphical synthesis of the crank-rocker for the 77° sweep, from our report.</span><span class="l-fr">Synthèse graphique de la manivelle-balancier pour le balayage de 77°, issue de notre rapport.</span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <p class="tools"><b><span class="l-en">Tools:</span><span class="l-fr">Outils :</span></b> Adams View, Linkage, AutoCAD, LaTeX</p>
+        </article>
